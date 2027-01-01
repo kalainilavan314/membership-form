@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#16203a">
+<meta name="description" content="உறுப்பினர் விண்ணப்பப் படிவம்">
+<meta name="referrer" content="no-referrer">
 <meta name="google" content="notranslate">
 <title>உறுப்பினர் விண்ணப்பப் படிவம் · Membership Application Form</title>
 <style>
@@ -147,6 +149,8 @@ nav.foot .go.send-go{--b:var(--go);--e:var(--go-d)}
 .send .btn{margin:2px 0 8px}
 .send .file{font-size:.8125rem;color:var(--mute);margin:0;overflow-wrap:anywhere}
 #done{background:#fff;border-radius:12px;padding:9px 12px;margin:8px 0 0;font-weight:600;color:var(--go-d);display:flex;gap:10px;align-items:center}
+@media(max-width:480px){#next .en{display:none}}
+#done.no{color:var(--bad);border:2px solid var(--bad)}
 #done svg{flex:none;width:34px;height:34px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 #done circle{fill:var(--go);stroke:none}#done path{stroke-dasharray:30;stroke-dashoffset:0}
 .sheet{width:100%;display:block;border:1px solid var(--line);border-radius:6px;margin-bottom:10px;background:#fff}
@@ -226,7 +230,7 @@ body.kb-open{padding-bottom:300px}
   <nav id="rail" aria-label="படிகள்"></nav>
   <main>
     <div class="bar"><span id="barT"></span></div>
-    <div class="note warn" id="wv" hidden><b>இங்கே நிரப்ப வேண்டாம்.</b> WhatsApp உள்ளே படம் சேர்க்கவும் PDF அனுப்பவும் முடியாது.<ol><li>இக் கோப்பைக் கைபேசியில் சேமிக்கவும்.</li><li>Files செயலியில் அதைத் தேடி, <b>Chrome</b> இல் திறக்கவும்.</li></ol></div>
+    <div class="note warn" id="wv" hidden><b>இங்கே நிரப்ப வேண்டாம்.</b> WhatsApp உள்ளே படம் சேர்க்கவோ படிவத்தை அனுப்பவோ முடியாது.<ol><li>இக் கோப்பைக் கைபேசியில் சேமிக்கவும்.</li><li>Files செயலியில் அதைத் தேடி, <b>Chrome</b> இல் திறக்கவும்.</li></ol></div>
     <div class="note" id="restored" hidden>முன்பு நிரப்பியவை மீட்கப்பட்டன. <button class="btn small" type="button" data-clear>புதிதாகத் தொடங்கு</button></div>
     <form id="form" novalidate autocomplete="on"></form>
   </main>
@@ -243,7 +247,7 @@ const INK='#17358f',INK_RGB='17358f',PW=595.32,PH=841.92;
 const FT='"Nirmala UI","Noto Sans Tamil","Noto Sans Tamil UI","Tamil Sangam MN",Latha,"Segoe UI",sans-serif',FL='Arial,Helvetica,"Liberation Sans",Roboto,sans-serif';
 
 /* ---------- form definition ---------- */
-const STEPS=['உங்கள் விவரங்கள்','தொழிலும் உறுதிமொழியும்','கையொப்பமிட்டு அனுப்பவும்'],LAST=2;
+const STEPS=['உங்கள் விவரங்கள்','தொழிலும் உறுதிமொழியும்','கையொப்பமிட்டுச் சமர்ப்பிக்கவும்'],LAST=2;
 const O={
  sex:['ஆண்','பெண்'],mar:['மணமாகாதவர்','மணமானவர்'],prov:['வடக்கு','கிழக்கு'],
  edu:['தரம் 9 வரை','க.பொ.த (சா/த)','க.பொ.த (உ/த)','டிப்ளோமா','பட்டம்','முதுநிலை'],
@@ -336,15 +340,15 @@ return{word,ini:INI}})();
 /* ---------- state ---------- */
 const KEY='membership-form-v2';
 const blank=()=>({step:0,seen:0,taMan:false,taPick:{},nameTa:'',nameEn:'',nic:'',dd:'',mm:'',yy:'',addr:'',addr2:'',gs:'',gsno:'',ds:'',lg:'',el:'',distS:'',distO:'',tel:'',wa:'',waSame:false,fb:'',date:today(),
- sex:[],mar:[],prov:[],edu:[],occ:[],int:[],decl:[],photo:'',sigMode:'draw',strokes:[],padW:0,sigPng:''});
+ sex:[],mar:[],prov:[],edu:[],occ:[],int:[],decl:[],photo:'',sigMode:'draw',strokes:[],padW:0,sigPng:'',agree:false,key:'',sent:''});
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 let S=blank(),had=false,canStore=true;
 try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j){S=Object.assign(blank(),j);had=!!(j.nameTa||j.nameEn||j.nic||j.addr)}}catch(e){canStore=false}
 let saveT;
-function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S));canStore=true}catch(e){canStore=false}},250)}
+function save(){clearTimeout(saveT);if(S.sent)return;saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S));canStore=true}catch(e){canStore=false}},250)}
 let sentOnce=false;
 addEventListener('beforeunload',e=>{if(!canStore&&!sentOnce&&(S.nameTa||S.nameEn||S.nic))e.preventDefault()});
-function changed(){save();pdfBlob=null;marks();paintLive();if(S.step===LAST)review()}
+function changed(){if(S.sent){S.sent='';sentUI()}S.key='';save();pdfBlob=null;marks();paintLive();if(S.step===LAST)review()}
 
 /* ---------- markup ---------- */
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
@@ -391,8 +395,9 @@ $('#form').innerHTML=[
 <label class="btn go pick addph" style="margin-bottom:8px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5h4l1.6-2.5h6.8L17 7.5h4v12H3z"/><circle cx="12" cy="13" r="3.8"/></svg><span id="sgB"></span><input type="file" accept="image/*" id="sgF" aria-label="கையொப்பப் படம்"></label>
 <div id="sgE" hidden><label style="font-size:.875rem">கோட்டின் அடர்த்தி<input type="range" id="sgR" min="0" max="100" value="50"></label><p>வேறு எழுத்துகளும் வந்தால், கீழே கையொப்பத்தைச் சுற்றி ஒரு கட்டம் வரையவும்.</p><canvas id="srcC"></canvas><div class="row"><button class="btn small" type="button" id="sgT">திருப்பு</button><button class="btn small" type="button" id="sgA">முழுப் படம்</button></div></div></div></div>${err('sig')}</div>`
 +cell('date','திகதி *','<input type="date" id="f_date" data-k="date" aria-describedby="e_date">')
++`<div class="cell full" data-c="agree"><div class="lab"><span>${star('சம்மதம் *')}</span></div><div class="in opts wide"><label class="opt"><input type="checkbox" id="agree" aria-describedby="e_agree">${TICK}<span>என் விவரங்கள், புகைப்படம், கையொப்பம் ஆகியவற்றை இப் படிவத்தை அனுப்பிய கட்சி பாதுகாப்பாகச் சேமித்து, உறுப்புரிமைப் பணிகளுக்கு மட்டும் பயன்படுத்தச் சம்மதிக்கிறேன். இச் சம்மதத்தை எப்போது வேண்டுமானாலும் மீளப்பெறலாம்.</span></label></div>${err('agree')}</div>`
 +`</div><div id="missW"><p>அனுப்புவதற்கு முன் இவற்றை நிரப்பவும்:</p><ul class="miss" id="miss"></ul></div>
-<div class="send" id="send"><h3>உங்கள் படிவம் தயார்</h3><p id="sendP"></p><button class="btn small" type="button" id="dl">PDF ஐச் சேமிக்கவும்</button><p class="file" id="fname"></p><p id="done" role="status" hidden></p></div>
+<div class="send" id="send"><h3 id="sendH">உங்கள் படிவம் தயார்</h3><p id="sendP"></p><button class="btn small" type="button" id="dl">PDF ஐச் சேமிக்கவும்</button><p class="file" id="fname"></p><p id="done" role="status" hidden></p></div>
 <canvas class="sheet" data-p="0" role="img" aria-label="படிவம் பக்கம் 1"></canvas><canvas class="sheet" data-p="1" role="img" aria-label="படிவம் பக்கம் 2"></canvas>
 <button class="btn small" type="button" data-clear>அழித்துவிட்டு வேறொருவருக்கு நிரப்பவும்</button>`
 ].map((h,i)=>`<section class="step" data-s="${i}" tabindex="-1" style="outline:0" hidden>${h}</section>`).join('');
@@ -427,10 +432,10 @@ function checks(){
  [1,'occ','தொழில் நிலை',S.occ.length?'':PICK],
  [1,'decl','உறுதிப்படுத்தல்கள்',need.every(i=>S.decl.includes(i))?'':gov?'நான்கு உறுதிப்படுத்தல்களிலும் ✓ இடவும்.':'1, 2, 4 ஆம் உறுதிப்படுத்தல்களில் ✓ இடவும்.'],
  [2,'sig','கையொப்பம்',hasSig()?'':'கையொப்பமிடவும் அல்லது கையொப்பப் படத்தைச் சேர்க்கவும்.'],
- [2,'date','திகதி',S.date?'':MUST]]}
-const PARTS=[['nameEn','nameTa','nic','dob','sex'],['addr','distS','prov','gs','ds','tel'],['occ'],['int'],['decl'],['read'],['sig','date']];
+ [2,'date','திகதி',S.date?'':MUST],[2,'agree','சம்மதம்',S.agree?'':'உங்கள் சம்மதத்திற்கு ✓ இடவும்.']]}
+const PARTS=[['nameEn','nameTa','nic','dob','sex'],['addr','distS','prov','gs','ds','tel'],['occ'],['int'],['decl'],['read'],['sig','date','agree']];
 function marks(){const bad=new Set(checks().filter(c=>c[3]).map(c=>c[1])),need=new Set(checks().map(c=>c[1]));
- const has=k=>k==='read'?S.seen>1:k==='photo'?!!S.photo:need.has(k)&&k!=='wa'?!bad.has(k):Array.isArray(S[k])?S[k].length>0:!!S[k].trim()&&!bad.has(k);
+ const has=k=>k==='read'?S.seen>1:k==='photo'?!!S.photo:need.has(k)&&k!=='wa'?!bad.has(k):k==='agree'?S.agree:Array.isArray(S[k])?S[k].length>0:!!S[k].trim()&&!bad.has(k);
  $$('#form .cell').forEach(c=>c.classList.toggle('done',has(c.dataset.c)));let t=0;
  $$('#prog i').forEach((e,i)=>{let p=PARTS[i].filter(has).length/PARTS[i].length;if(i===3&&S.seen>1)p=1;if(i===6&&!has('sig'))p=0;e.style.setProperty('--p',p);t+=p});$('#prog').setAttribute('aria-valuenow',Math.round(t/7*100))}
 function setErr(k,m){const c=$(`[data-c="${k}"]`),e=$('#e_'+k);if(!c||!e)return;e.textContent=m;e.hidden=!m;c.classList.toggle('bad',!!m);$$('input,select,textarea',c).forEach(i=>m?i.setAttribute('aria-invalid','true'):i.removeAttribute('aria-invalid'))}
@@ -443,7 +448,7 @@ function go(n,quiet){closeKb();const was=S.step;S.step=n=Math.max(0,Math.min(LAS
  $('#barT').innerHTML=`<b>${n+1} / 3</b> ${STEPS[n]}`;
  const bad=new Set(checks().filter(c=>c[3]).map(c=>c[0]));
  $$('#rail button').forEach((b,i)=>{i===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');const ok=!bad.has(i);b.classList.toggle('ok',ok&&i!==n);$('b',b).textContent=ok?'✓':i+1});
- $('#back').hidden=n===0;$('#next').innerHTML='அடுத்து '+ARR;$('#next').className='btn go '+(n===LAST?'send-go':n?'k3':'k1');
+ $('#back').hidden=n===0;$('#next').hidden=$('#next').disabled=$('#foot').hidden=false;$('#next').innerHTML='அடுத்து '+ARR;$('#next').className='btn go '+(n===LAST?'send-go':n?'k3':'k1');
  if(n===LAST){sizePad();review()}paintLive();$$('textarea').forEach(grow);
  if(!quiet){scrollTo(0,0);$(`.step[data-s="${n}"]`).focus({preventScroll:true})}save()}
 const grow=t=>{t.style.height='44px';if(t.scrollHeight>46)t.style.height=t.scrollHeight+'px'};
@@ -456,7 +461,7 @@ $('#form').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==
 /* ---------- inputs ---------- */
 function fill(){ $$('[data-k]').forEach(i=>{if(i.value!==S[i.dataset.k])i.value=S[i.dataset.k]});
  $$('[data-o]').forEach(i=>i.checked=S[i.dataset.o].includes(+i.value));
- $('#waSame').checked=S.waSame;$('#f_wa').readOnly=S.waSame;$('#distOw').hidden=S.distS!=='*';$$('textarea').forEach(grow);showAlts();
+ $('#waSame').checked=S.waSame;$('#agree').checked=S.agree;$('#f_wa').readOnly=S.waSame;$('#distOw').hidden=S.distS!=='*';$$('textarea').forEach(grow);showAlts();
  showPhoto();sigTab()}
 function clean(i,re,up){let v=i.value,p=i.selectionStart;if(up)v=v.toUpperCase();const h=v.slice(0,p).replace(re,'').length;v=v.replace(re,'');if(v!==i.value){i.value=v;try{i.setSelectionRange(h,h)}catch(e){}}}
 let nicDone='';
@@ -468,6 +473,7 @@ function showAlts(){const box=$('#alts');let h='';if(!S.taMan)words().forEach((w
 $('#alts').onclick=e=>{const b=e.target.closest('button');if(b){S.taPick[b.dataset.w]=b.dataset.t;autoTa();changed()}};
 $('#form').addEventListener('input',e=>{const i=e.target,k=i.dataset.k;
  if(i.dataset.o){const o=i.dataset.o;S[o]=$$(`[data-o="${o}"]`).filter(x=>x.checked).map(x=>+x.value);recheck(o);if(o==='occ')recheck('decl');return changed()}
+ if(i.id==='agree'){S.agree=i.checked;recheck('agree');return changed()}
  if(i.id==='waSame'){S.waSame=i.checked;if(i.checked)S.wa=S.tel;fill();recheck('wa');return changed()}
  if(!k)return;
  if(k==='nameEn')clean(i,/[^A-Z .'\-]/g,1);if(k==='nic')clean(i,/[^0-9VX]/g,1);if(/^(dd|mm|yy)$/.test(k))clean(i,/\D/g);if(k==='tel'||k==='wa')clean(i,/[^\d+ \-()]/g);
@@ -662,18 +668,33 @@ function review_(){if(S.step!==LAST)return;const bad=checks().filter(c=>c[3]);if
  $('#missW').hidden=!bad.length;$('#send').hidden=!!bad.length;$('#miss').innerHTML=bad.map(b=>`<li><button type="button" data-fix="${b[0]}" data-key="${b[1]}">${b[2]}</button></li>`).join('');
  if(!bad.length&&!pdfBlob){pdfBlob=makePDF();$('#done').hidden=true}
  canShare=false;try{canShare=matchMedia('(pointer:coarse)').matches&&!!navigator.canShare&&navigator.canShare({files:[new File(['x'],'a.pdf',{type:'application/pdf'})]})}catch(e){}
- $('#next').innerHTML=canShare?PLANE+'PDF ஐ அனுப்பவும்':DOWN+'PDF ஐச் சேமிக்கவும்';$('#next').classList.toggle('ready',!bad.length);$('#dl').hidden=!canShare;
- $('#sendP').innerHTML=(canShare?'கீழே “PDF ஐ அனுப்பவும்” ஐ அழுத்தி, WhatsApp இல் இப் படிவத்தை அனுப்பியவருக்கே திருப்பி அனுப்பவும்.':'PDF ஐச் சேமித்து, இப் படிவத்தை அனுப்பியவருக்கே WhatsApp இல் திருப்பி அனுப்பவும்.')+(S.photo?'':' <b>புகைப்படம் இன்னும் சேர்க்கப்படவில்லை.</b>');
+ sentUI();
  $('#fname').textContent=fileName()}
-function finish(){const bad=checks().find(c=>c[3]);if(!bad)return canShare?share():download();if(!showErrs(LAST))return;$('#missW').scrollIntoView({block:'center'})}
+/* before sending: the form is ready; afterwards: thank you, and a copy to keep */
+function sentUI(){const n=$('#next'),s=!!S.sent;if(S.step!==LAST)return;n.hidden=$('#back').hidden=$('#foot').hidden=s;n.disabled=busy;n.classList.toggle('ready',!checks().some(c=>c[3]));n.innerHTML=busy?'அனுப்பப்படுகிறது…':PLANE+'சமர்ப்பிக்கவும் <span class="en">Submit</span>';$('#dl').hidden=!s;
+ $('#sendH').textContent=s?'நன்றி! உங்கள் படிவம் கிடைத்தது.':'உங்கள் படிவம் தயார்';
+ $('#sendP').innerHTML=s?`உங்கள் குறிப்பு எண்: <b>${esc(S.sent)}</b><br>விரும்பினால், உங்களுக்கான PDF பிரதியைச் சேமிக்கலாம்.`:'கீழே “சமர்ப்பிக்கவும்” ஐ அழுத்தவும்.'+(S.photo?'':' <b>புகைப்படம் இன்னும் சேர்க்கப்படவில்லை.</b>')}
+let busy=false;
+const newKey=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const answers=()=>({key:S.key,agree:S.agree,nameEn:S.nameEn,nameTa:S.nameTa.normalize('NFC'),nic:S.nic,dob:[S.dd,S.mm,S.yy].join('/'),addr:S.addr,addr2:S.addr2,gs:S.gs,gsno:S.gsno,ds:S.ds,lg:S.lg,el:S.el,district:district(),
+ tel:S.tel,wa:S.waSame?S.tel:S.wa,fb:S.fb,date:S.date,sex:S.sex,mar:S.mar,prov:S.prov,edu:S.edu,occ:S.occ,int:S.int,decl:S.decl});
+const API=atob('aHR0cHM6Ly9tZW1iZXJzaGlwLnRtay5say9hcGkvam9pbg==');
+async function submit(){if(busy||S.sent)return;if(!pdfBlob)pdfBlob=makePDF();if(!S.key){S.key=newKey();save()}
+ const mine=S.key,f=new FormData();f.append('details',JSON.stringify(answers()));f.append('file',mkFile());busy=true;sentUI();$('#done').hidden=true;let r=null,j={};
+ try{r=await fetch(API,{method:'POST',body:f,credentials:'omit'});j=await r.json().catch(()=>({}))}catch(e){}
+ busy=false;
+ if(r&&r.ok&&j.reference){if(S.key!==mine)return sentUI();S.sent=j.reference;sentOnce=true;clearTimeout(saveT);try{localStorage.removeItem(KEY)}catch(e){}sentUI();party();$('#send').scrollIntoView({block:'center'});return}
+ sentUI();$('#dl').hidden=false;const s=r?r.status:0;
+ say(s===429||s===503?'இப்போது பலர் அனுப்புகிறார்கள். சில நிமிடங்களில் மீண்டும் “சமர்ப்பிக்கவும்” ஐ அழுத்தவும். நிரப்பியவை அழியாது.':s===422||s===413?'படிவத்தை ஏற்க முடியவில்லை. விவரங்களைச் சரிபார்த்து மீண்டும் முயலவும். முடியாவிட்டால், PDF ஐச் சேமித்து, இணைப்பை அனுப்பியவருக்கு அனுப்பவும்.':'அனுப்ப முடியவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் “சமர்ப்பிக்கவும்” ஐ அழுத்தவும். நிரப்பியவை அழியாது.',true)}
+function finish(){if(busy||S.sent)return;const bad=checks().find(c=>c[3]);if(!bad)return submit();if(!showErrs(LAST))return;$('#missW').scrollIntoView({block:'center'})}
 $('#miss').onclick=e=>{const b=e.target.closest('[data-fix]');if(b){if(+b.dataset.fix!==S.step)go(+b.dataset.fix);showErrs(+b.dataset.fix)}};
 function download(){if(!pdfBlob)pdfBlob=makePDF();const u=URL.createObjectURL(pdfBlob),a=document.createElement('a');a.href=u;a.download=fileName();document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);sentOnce=true;
- say(WV?'Downloads இல் PDF உள்ளதா எனப் பார்க்கவும். இல்லையெனில், Chrome இல் திறந்து நிரப்பவும்.':'PDF உங்கள் Downloads இல் சேமிக்கப்படுகிறது. அதை WhatsApp இல் திருப்பி அனுப்பவும்.')}
+ say(WV?'Downloads இல் PDF உள்ளதா எனப் பார்க்கவும்.':'PDF உங்கள் Downloads இல் சேமிக்கப்படுகிறது.')}
 function party(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||$('#fx'))return;const f=document.createElement('div');f.id='fx';const C=['#8c9aff','#35d0c6','#ff9d4d','#ff7fb6','#b794ff','#5fd987','#62b6ff'];
  f.innerHTML=Array.from({length:42},(_,i)=>`<i style="background:${C[i%7]};--x:${Math.round((Math.random()-.5)*Math.min(innerWidth,900))}px;--y:${-Math.round(160+Math.random()*innerHeight*.55)}px;--r:${Math.round(Math.random()*720-360)}deg;animation-delay:${(Math.random()*.15).toFixed(2)}s"></i>`).join('');document.body.append(f);setTimeout(()=>f.remove(),2100)}
-function say(h){if(!WV)party();const d=$('#done');d.innerHTML=(WV?'':TICKED)+'<span>'+h+'</span>';d.hidden=false;d.scrollIntoView({block:'center'})}
-$('#dl').onclick=download;
-async function share(){if(!pdfBlob)pdfBlob=makePDF();try{await navigator.share({files:[mkFile()],title:fileName()});sentOnce=true;say('நன்றி. PDF அனுப்பப்பட்டதா என அந்தச் செயலியில் உறுதிசெய்யவும்.')}catch(e){if(e.name!=='AbortError')download()}}
+function say(h,bad){if(!WV&&!bad)party();const d=$('#done');d.classList.toggle('no',!!bad);d.innerHTML=(WV||bad?'':TICKED)+'<span>'+h+'</span>';d.hidden=false;d.scrollIntoView({block:'center'})}
+$('#dl').onclick=()=>canShare?share():download();
+async function share(){if(!pdfBlob)pdfBlob=makePDF();try{await navigator.share({files:[mkFile()],title:fileName()});say('PDF பிரதி தயார்.')}catch(e){if(e.name!=='AbortError')download()}}
 
 /* ---------- start ---------- */
 const WEB=location.protocol==='https:';
@@ -682,7 +703,7 @@ T.pg.forEach((s,i)=>mkImg(s,m=>{bgs[i]=m;S.step===LAST&&review();paintLive()}));
 if(S.photo)mkImg(S.photo,i=>{photoImg=i;pdfBlob=null;S.step===LAST&&review();paintLive()});
 if(S.sigPng)mkImg(S.sigPng,i=>{sigImg=i;pdfBlob=null;S.step===LAST&&review();paintLive()});
 if(nicInfo(S.nic))nicDone=S.nic;
-if(WV){$('#wv').hidden=false;if(WEB)$('#wv').innerHTML=`<b>Chrome இல் திறந்து நிரப்பவும்.</b> இந்தச் செயலியின் உள்ளே PDF அனுப்ப முடியாமல் போகலாம்.<br><a class="btn go small" style="margin-top:8px;text-decoration:none" href="intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end">Chrome இல் திறக்கவும்</a>`}
+if(WV){$('#wv').hidden=false;if(WEB)$('#wv').innerHTML=`<b>Chrome இல் திறந்து நிரப்பவும்.</b> இந்தச் செயலியின் உள்ளே புகைப்படம் சேர்க்க முடியாமல் போகலாம்.<br><a class="btn go small" style="margin-top:8px;text-decoration:none" href="intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end">Chrome இல் திறக்கவும்</a>`}
 $('#app').hidden=$('#foot').hidden=false;$('#restored').hidden=!had;
 fill();go(S.step,true);
 </script>
