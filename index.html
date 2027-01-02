@@ -68,8 +68,6 @@ section.step{padding:0 10px}
 .cell .err{grid-column:1/-1;padding:5px 12px;font-size:.875rem;line-height:1.4;color:var(--bad);font-weight:600;margin:0;background:#fdecec}
 .cell.bad{box-shadow:inset 0 0 0 2px var(--bad)}
 #f_nameEn{letter-spacing:.04em}
-.kb{border:1.5px solid var(--c);color:var(--cd);background:#fff;border-radius:99px;padding:1px 11px;min-height:30px;font-size:.8125rem;font-weight:600;position:relative}
-.kb:after{content:"";position:absolute;inset:-7px -8px}
 .alts{display:flex;flex-wrap:wrap;gap:6px;padding:0 8px 8px}
 .alts small{font-weight:400;font-size:.8125rem;opacity:.85}.got{margin:0 10px 8px;font-size:.875rem;line-height:1.45;color:var(--cd);font-weight:600}
 .alts button{border:1.5px solid var(--c);background:var(--t);color:var(--cd);border-radius:99px;min-height:38px;padding:3px 13px;font-size:.9375rem;font-weight:600}
@@ -151,15 +149,6 @@ nav.foot .go.send-go{--b:var(--go);--e:var(--go-d)}
 #done circle{fill:var(--go);stroke:none}#done path{stroke-dasharray:30;stroke-dashoffset:0}
 .sheet{width:100%;display:block;border:1px solid var(--line);border-radius:6px;margin-bottom:10px;background:#fff}
 
-#kbd{position:fixed;left:0;right:0;bottom:0;z-index:10;background:#d3dcee;padding:8px 8px calc(8px + env(safe-area-inset-bottom));border-radius:16px 16px 0 0;box-shadow:0 -2px 12px rgba(22,32,58,.25)}
-#kbd .in{max-width:760px;margin:auto}
-#kbd .keys{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin-bottom:6px}
-#kbd button{border:0;border-radius:8px;background:#fff;min-height:44px;padding:0;font-size:1.0625rem;font-weight:600;box-shadow:0 2px 0 #93a1c2}
-#kbd button:active{transform:translateY(2px);box-shadow:none}
-#kbd .sg button{background:#eaecfb;color:#28359a}
-#kbd .fn{display:flex;gap:5px}#kbd .fn button{flex:1}#kbd .fn .sp{flex:3}#kbd .fn .ok{background:var(--go);color:#fff;flex:2;font-size:.9375rem;box-shadow:0 2px 0 var(--go-d)}
-@media(max-width:520px){#kbd .keys{grid-template-columns:repeat(6,minmax(0,1fr))}#kbd .co{grid-template-columns:repeat(8,minmax(0,1fr))}#kbd button{min-height:40px}}
-body.kb-open{padding-bottom:300px}
 
 @media(max-width:440px){.full>.opts:not(.wide){grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}.cell{grid-template-columns:125px minmax(0,1fr)}.cell>.lab{font-size:.875rem;padding:4px 2px 4px 11px}header.top{padding-bottom:8px}header.top svg{width:36px;height:25px}header.top h1{font-size:clamp(.75rem,4.1vw,1.0625rem)}.sec h2{font-size:1rem}.sec{padding:7px 12px}.part{margin-bottom:10px}[data-c=mar] .opt{font-size:.875rem;padding:4px 5px 4px 7px}[data-c=sex] .opt,[data-c=prov] .opt{font-size:.875rem;gap:5px;padding:4px 5px}.full>.opts:not(.wide) .opt{font-size:.84375rem;gap:5px;padding:3px 4px 3px 7px}.full>.opts:not(.wide) svg{width:18px;height:18px}#back svg{display:none}#back{padding:8px 13px}nav.foot .send-go{font-size:1rem;padding:8px 10px;flex-wrap:nowrap}.alts button{font-size:.875rem;padding:3px 10px;min-height:36px}}
 @media(min-width:700px){
@@ -185,7 +174,7 @@ body.kb-open{padding-bottom:300px}
 
 /* movement: only where something changed, and none at all if the phone asks for less */
 @media(prefers-reduced-motion:no-preference){
- .btn,.opt,.tabs button,.kb,.alts button{transition:transform .08s,box-shadow .08s,background-color .18s,border-color .18s,color .18s}
+ .btn,.opt,.tabs button,.alts button{transition:transform .08s,box-shadow .08s,background-color .18s,border-color .18s,color .18s}
  #prog i:before{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
  .cell>.lab:before{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
  .opt path{transition:stroke-dashoffset .24s ease-out .05s}.opt rect{transition:fill .15s}
@@ -196,18 +185,15 @@ body.kb-open{padding-bottom:300px}
  .step .part:nth-child(2){animation-delay:.05s}.step .part:nth-child(3){animation-delay:.1s}.step .part:nth-child(4){animation-delay:.15s}
  .cell .err:not([hidden]){animation:shake .32s ease-out}
  .alts button{animation:pop .25s ease-out}
- .flash{animation:flash .9s ease-out}
  #next svg.arr{animation:nudge 1.6s ease-in-out 3}
  .send-go.ready{animation:ready 1.1s ease-in-out 4}
  #done svg{animation:pop .4s ease-out}#done path{animation:draw .5s ease-out .15s backwards}
- #kbd:not([hidden]){animation:up .24s cubic-bezier(.2,.8,.2,1)}
  header.top svg g{animation:hop .5s ease-out backwards}header.top svg g:nth-child(2){animation-delay:.1s}header.top svg g:nth-child(3){animation-delay:.2s}
 }
 @keyframes pop{0%{transform:scale(.6)}65%{transform:scale(1.18)}100%{transform:scale(1)}}
 @keyframes fwd{from{transform:translateX(36px);opacity:0}}
 @keyframes rev{from{transform:translateX(-36px);opacity:0}}
 @keyframes shake{20%{transform:translateX(-6px)}50%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
-@keyframes flash{from{background-color:#fff0b8}}
 @keyframes nudge{50%{transform:translateX(5px)}}
 @keyframes ready{50%{transform:scale(1.025);filter:brightness(1.15)}}
 @keyframes draw{from{stroke-dashoffset:30}}
@@ -233,7 +219,6 @@ body.kb-open{padding-bottom:300px}
   <aside id="live"><p>உங்கள் படிவம்</p></aside>
 </div>
 <nav class="foot" id="foot" hidden><div><button class="btn" type="button" id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>பின்செல்</button><button class="btn go" type="button" id="next">அடுத்து <span class="en">Next</span></button></div></nav>
-<div id="kbd" hidden><div class="in"></div></div>
 
 <script>
 'use strict';
@@ -279,7 +264,8 @@ SABANATHAN:சபாநாதன் SABAPATHY:சபாபதி SABARATNAM:ச�
 THAMILSELVAN:தமிழ்ச்செல்வன் THAMILSELVI:தமிழ்ச்செல்வி THAMIL:தமிழ் TAMIL:தமிழ் TAMILSELVAN:தமிழ்ச்செல்வன் THAMILINI:தமிழினி THANABALASINGAM:தனபாலசிங்கம் THANAPALASINGAM:தனபாலசிங்கம் THANABALAN:தனபாலன் THANGARAJAH:தங்கராஜா THANGARASA:தங்கராசா THANGAVEL:தங்கவேல் THANGAVELU:தங்கவேலு THANGAMMAH:தங்கம்மா THANKARAJAH:தங்கராஜா THARANI:தரணி THARMALINGAM:தர்மலிங்கம் THARMARAJAH:தர்மராஜா THARMAN:தர்மன் THARSAN:தர்சன் THARSHAN:தர்ஷன் THARSINI:தர்சினி THARSHINI:தர்ஷினி THARSIKA:தர்சிகா THASAN:தாசன் THAYALAN:தயாளன் THAYAPARAN:தயாபரன் THAYANITHY:தயாநிதி THAYAKARAN:தயாகரன் THAVAM:தவம் THAVARASA:தவராசா THEEPAN:தீபன் THEEPA:தீபா THENMOLI:தேன்மொழி THEVARAJAH:தேவராஜா THEVAN:தேவன் THEVI:தேவி DEVI:தேவி DEVAN:தேவன் DEVA:தேவா THILEEPAN:திலீபன் THILAKAN:திலகன் THILAGAM:திலகம் THILAGA:திலகா THILLAIAMPALAM:தில்லையம்பலம் THINESH:தினேஷ் THIRU:திரு THIRUCHELVAM:திருச்செல்வம் THIRUNAVUKKARASU:திருநாவுக்கரசு THIRUMAL:திருமால் THIRUMALAI:திருமலை THIRUVALLUVAN:திருவள்ளுவன் THIYAGARAJAH:தியாகராஜா THIYAGU:தியாகு THUSHARA:துஷாரா THUSHYANTHAN:துஷ்யந்தன் THUSIYANTHAN:துசியந்தன் THULASI:துளசி THUVARAKAN:துவாரகன் THUVARAGAN:துவாரகன் THUVARAKA:துவாரகா
 UMA:உமா UMAPATHY:உமாபதி UTHAYAN:உதயன் UTHAYAM:உதயம் UTHAYASOORIYAN:உதயசூரியன் USHA:உஷா URUTHIRAN:உருத்திரன் YALINI:யாழினி YAZHINI:யாழினி YAMUNA:யமுனா YASOTHA:யசோதா YASOTHARAN:யசோதரன் YATHAVAN:யாதவன் YOGAM:யோகம் YOGAN:யோகன் YOGARAJAH:யோகராஜா YOGARASA:யோகராசா YOGA:யோகா YOGESH:யோகேஷ் YUVAN:யுவன் YUVARAJ:யுவராஜ் YUGAN:யுகன்
 MOHAMED:முகமது MOHAMMED:முகமது MOHAMMAD:முகமது MUHAMMAD:முகமது AHAMED:அகமது AHMED:அகமது FATHIMA:பாத்திமா FATIMA:பாத்திமா RIZWAN:ரிஸ்வான் RISWAN:ரிஸ்வான் IMRAN:இம்ரான் ABDUL:அப்துல் ABDULLAH:அப்துல்லாஹ் RAHMAN:ரஹ்மான் RAHUMAN:ரஹ்மான் HASSAN:ஹசன் HASAN:ஹசன் HUSSAIN:ஹுசைன் HUSSEIN:ஹுசைன் ISMAIL:இஸ்மாயில் IBRAHIM:இப்ராஹிம் FAROOK:பாரூக் NAZEER:நசீர் SAMEER:சமீர் RASHEED:ரஷீத் RAUF:ரவூப் NIZAM:நிசாம் SALEEM:சலீம் PETER:பீற்றர் PAUL:போல் FERNANDO:பெர்னாண்டோ REGINA:ரெஜினா GEORGE:ஜோர்ஜ் JAMES:ஜேம்ஸ் THOMAS:தோமஸ் SIMON:சைமன் XAVIER:சேவியர் ROSE:ரோஸ் MICHAEL:மைக்கல் ALEX:அலெக்ஸ் NIXON:நிக்சன் JUDE:யூட் JESU:யேசு YESU:யேசு JEROME:ஜெரோம் EDWARD:எட்வேட்
-THIVAKARAN:திவாகரன் THIVAKAR:திவாகர் PRATHAP:பிரதாப் SUBASH:சுபாஷ் LAKSHMANAN:லட்சுமணன் GNANENDRAN:ஞானேந்திரன் PRANAVAN:பிரணவன் PRANAV:பிரணவ் VENUJAN:வேணுஜன் VENUJA:வேணுஜா VENUGOPAL:வேணுகோபால் KIRUSHANTHAN:கிருஷாந்தன் KIRUSHNA:கிருஷ்ணா KEERTHAN:கீர்த்தன் KEERTHI:கீர்த்தி THANUSHA:தனுஷா THANUJA:தனுஜா NISHA:நிஷா NIVETHA:நிவேதா NIVETHAN:நிவேதன் ABIRAM:அபிராம் ARJUN:அர்ஜுன் VAISHNAVI:வைஷ்ணவி VARUN:வருண் TAMILSELVAM:தமிழ்ச்செல்வம் KANTHAN:காந்தன் KAJANTHAN:கஜந்தன் KAJANAN:கஜானன் GAJANAN:கஜானன் MOHANADAS:மோகனதாஸ் KARTHIKESU:கார்த்திகேசு PONNUSAMY:பொன்னுசாமி RASIAH:ராசையா RASAIAH:ராசையா RASA:ராசா RASU:ராசு RASAN:ராசன் RASAMMAH:ராசம்மா RASALINGAM:ராசலிங்கம் RASATHURAI:ராசாத்துரை RASANAYAGAM:ராசநாயகம் RASENTHIRAM:ராசேந்திரம் THAMOTHARAM:தாமோதரம் THAMOTHARAMPILLAI:தாமோதரம்பிள்ளை SANGARAPILLAI:சங்கரப்பிள்ளை NAMASIVAYAM:நமசிவாயம் NARAYANAN:நாராயணன் NARAYANASAMY:நாராயணசாமி PALANI:பழனி PALANISAMY:பழனிச்சாமி PALANIVEL:பழனிவேல் VADIVEL:வடிவேல் VADIVELU:வடிவேலு SHAN:ஷான் SUBA:சுபா SUBAN:சுபன் SUBANKAN:சுபாங்கன் SAMPATH:சம்பத் YOGARATNAM:யோகரத்தினம் THAYANANTHAN:தயானந்தன் THEIVENDRAN:தெய்வேந்திரன் THEIVANAI:தெய்வானை VALLIPURAM:வல்லிபுரம் VALLIAMMAI:வள்ளியம்மை VALLI:வள்ளி VALARMATHY:வளர்மதி`;
+THIVAKARAN:திவாகரன் THIVAKAR:திவாகர் PRATHAP:பிரதாப் SUBASH:சுபாஷ் LAKSHMANAN:லட்சுமணன் GNANENDRAN:ஞானேந்திரன் PRANAVAN:பிரணவன் PRANAV:பிரணவ் VENUJAN:வேணுஜன் VENUJA:வேணுஜா VENUGOPAL:வேணுகோபால் KIRUSHANTHAN:கிருஷாந்தன் KIRUSHNA:கிருஷ்ணா KEERTHAN:கீர்த்தன் KEERTHI:கீர்த்தி THANUSHA:தனுஷா THANUJA:தனுஜா NISHA:நிஷா NIVETHA:நிவேதா NIVETHAN:நிவேதன் ABIRAM:அபிராம் ARJUN:அர்ஜுன் VAISHNAVI:வைஷ்ணவி VARUN:வருண் TAMILSELVAM:தமிழ்ச்செல்வம் KANTHAN:காந்தன் KAJANTHAN:கஜந்தன் KAJANAN:கஜானன் GAJANAN:கஜானன் MOHANADAS:மோகனதாஸ் KARTHIKESU:கார்த்திகேசு PONNUSAMY:பொன்னுசாமி RASIAH:ராசையா RASAIAH:ராசையா RASA:ராசா RASU:ராசு RASAN:ராசன் RASAMMAH:ராசம்மா RASALINGAM:ராசலிங்கம் RASATHURAI:ராசாத்துரை RASANAYAGAM:ராசநாயகம் RASENTHIRAM:ராசேந்திரம் THAMOTHARAM:தாமோதரம் THAMOTHARAMPILLAI:தாமோதரம்பிள்ளை SANGARAPILLAI:சங்கரப்பிள்ளை NAMASIVAYAM:நமசிவாயம் NARAYANAN:நாராயணன் NARAYANASAMY:நாராயணசாமி PALANI:பழனி PALANISAMY:பழனிச்சாமி PALANIVEL:பழனிவேல் VADIVEL:வடிவேல் VADIVELU:வடிவேலு SHAN:ஷான் SUBA:சுபா SUBAN:சுபன் SUBANKAN:சுபாங்கன் SAMPATH:சம்பத் YOGARATNAM:யோகரத்தினம் THAYANANTHAN:தயானந்தன் THEIVENDRAN:தெய்வேந்திரன் THEIVANAI:தெய்வானை VALLIPURAM:வல்லிபுரம் VALLIAMMAI:வள்ளியம்மை VALLI:வள்ளி VALARMATHY:வளர்மதி
+KALAINILAVAN:கலைநிலவன் KALAIVANI:கலைவாணி KALAIMAGAL:கலைமகள் PERERA:பெரேரா JOSEPHINE:ஜோசப்பின் ANNE:ஆன் MARGARET:மாக்கிரட் THERESA:தெரேசா THERESE:தெரேஸ் PATRICK:பற்றிக் FRANCIS:பிரான்சிஸ் LAWRENCE:லோரன்ஸ் VINCENT:வின்சென்ட் BENEDICT:பெனடிக்ட் NICHOLAS:நிக்கலஸ் SEBASTIAN:செபஸ்தியான் SAVARIMUTHU:சவரிமுத்து GNANESWARAN:ஞானேஸ்வரன் BALACHANDRAN:பாலச்சந்திரன் JEYAKUMAR:ஜெயக்குமார் SELVAKUMAR:செல்வக்குமார் NITHIYAKALA:நித்தியகலா VASANTHAKUMAR:வசந்தகுமார் DILANI:டிலானி DILAN:டிலான் SUREN:சுரேன் SUBAJINI:சுபாஜினி NALAYINI:நளாயினி PUSHPAM:புஷ்பம் THUSHAN:துஷான் THUSHANTHAN:துஷாந்தன் THUSHANTHINI:துஷாந்தினி THUSYANTHINI:துஷ்யந்தினி THANESWARAN:தனேஸ்வரன் KETHARANATHAN:கேதாரநாதன் KAJENTHINI:கஜேந்தினி KARTHIGAYAN:கார்த்திகேயன் MATHIMARAN:மதிமாறன் ILANKEERAN:இளங்கீரன் ILAIYARAJA:இளையராஜா ILANCHELIYAN:இளஞ்செழியன் KAYALVILI:கயல்விழி SENTHILKUMAR:செந்தில்குமார் TAMILVANAN:தமிழ்வாணன் TAMILARASAN:தமிழரசன் TAMILARASI:தமிழரசி THAMILARASI:தமிழரசி VETRICHELVAN:வெற்றிச்செல்வன் VETRI:வெற்றி VAITHEESWARAN:வைத்தீஸ்வரன் VAIRAMUTHU:வைரமுத்து VISWALINGAM:விசுவலிங்கம் VINASITHAMBY:விநாசித்தம்பி KANESHAMOORTHY:கணேசமூர்த்தி KARUNAIRATNAM:கருணைரத்தினம் MAHENDRARAJAH:மகேந்திரராஜா MARKANDU:மார்க்கண்டு MYLVAGANAM:மயில்வாகனம் NAGULESWARAN:நகுலேஸ்வரன் PARARAJASINGAM:பரராஜசிங்கம் PONNUCHAMY:பொன்னுச்சாமி RASATHI:ராசாத்தி SEEVARATNAM:சீவரத்தினம் THAMBIRAJAH:தம்பிராஜா THIRUGNANAM:திருஞானம் THIRUKUMARAN:திருக்குமரன் MOHAMMATHU:முகமது MOHIDEEN:முகைதீன் MOHAIDEEN:முகைதீன் NAZAR:நசார் AYSHA:ஆயிஷா AISHA:ஆயிஷா AYESHA:ஆயிஷா SITHY:சித்தி SITHI:சித்தி UMMA:உம்மா BEGUM:பேகம் KADER:காதர் CADER:காதர் LEBBE:லெப்பை MARIKKAR:மரிக்கார் ALIYAR:அலியார் JAMAL:ஜமால் LATHEEF:லத்தீப் MAJEED:மஜீத் MUBARAK:முபாரக் NAWAS:நவாஸ் SHAHUL:ஷாஹுல் ZAINAB:சைனப் YOUSUF:யூசுப் KUMARASINGHE:குமாரசிங்க BANDARA:பண்டார GUNAWARDENA:குணவர்தன JAYASINGHE:ஜயசிங்க RATHNAYAKE:ரத்நாயக்க DISSANAYAKE:திசாநாயக்க NIMALRAJ:நிமல்ராஜ் NILUXSAN:நிலுக்சன் PAVALAN:பவளன் PAVALAM:பவளம் SUBHASHINI:சுபாஷினி TEENA:டீனா TENNY:டென்னி VAISHALI:வைஷாலி`;
 /* building blocks: SIVA+KUMAR, RAJ+ENDRAN, THARMA+LINGAM ... */
 const BITS=`SIVA:சிவ SRI:ஸ்ரீ RAJA:ராஜ RAJ:ராஜ் SELVA:செல்வ JEYA:ஜெய JAYA:ஜெய JEY:ஜெய் JAY:ஜெய் JEGA:ஜெக JEG:ஜெக் KRISHNA:கிருஷ்ண KRISHNAN:கிருஷ்ணன் RAMA:ராம RAM:ராம் BALA:பால THARMA:தர்ம DHARMA:தர்ம GNANA:ஞான YOGA:யோக YOG:யோக் THEVA:தேவ DEVA:தேவ THEV:தேவ் KULA:குல KUL:குல் NAVA:நவ MATHI:மதி GUNA:குண GUN:குண் SATHIYA:சத்திய SATHYA:சத்திய VIGNA:விக்ன VIGN:விக்ன் PUSHPA:புஷ்ப PATHMA:பத்ம THAVA:தவ SOMA:சோம SUNTHARA:சுந்தர CHANDRA:சந்திர CHANDR:சந்திர் INDRA:இந்திர MANI:மணி MUTHU:முத்து VEL:வேல் VELU:வேலு THANGA:தங்க PON:பொன் KANAGA:கனக KANDA:கந்த KUGA:குக KUG:குக் SHANMUGA:சண்முக ARUL:அருள் INPA:இன்ப MAHA:மகா MAK:மக் TAMIL:தமிழ் NITHI:நிதி PREM:பிரேம் RATNA:ரத்தின SARAVANA:சரவண SATKUNA:சற்குண THIRU:திரு UTHAYA:உதய VIJAYA:விஜய VIJEYA:விஜய VIJ:விஜ் VIMALA:விமல LOGA:லோக LOG:லோக் PUVANA:புவன PUVAN:புவன் PARAMA:பரம PARAM:பரம் RAGU:ரகு RAVI:ரவி SUR:சுர் NAGA:நாக NAG:நாக் NANTHA:நந்த SANTHA:சாந்த VARATHA:வரத KAMALA:கமல KARUNA:கருணா KALA:கலா THANA:தன THANU:தனு SUTHA:சுதா SUGA:சுக THILAGA:திலக MANO:மனோ VEERA:வீர NESA:நேச PREMA:பிரேம AMIRTHA:அமிர்த ANANTHA:ஆனந்த VINAYAGA:விநாயக GAJ:கஜ் GAN:கண் SABA:சபா
 KUMAR:குமார் KUMARAN:குமாரன் KUMARI:குமாரி KUMARASAMY:குமாரசாமி RAJAH:ராஜா RASA:ராசா RAJAN:ராஜன் ENDRAN:ஏந்திரன் ENDRAM:ஏந்திரம் ENDRA:ஏந்திரா ESWARAN:ஏஸ்வரன் ESWARY:ஏஸ்வரி EESWARAN:ஈஸ்வரன் ESAN:ஏசன் ESH:ஏஷ் ESHAN:ஏஷன் NATHAN:நாதன் NATH:நாத் LINGAM:லிங்கம் MOORTHY:மூர்த்தி SAMY:சாமி SWAMY:சுவாமி SINGAM:சிங்கம் SINGHAM:சிங்கம் SEELAN:சீலன் SEGARAM:சேகரம் SEKARAN:சேகரன் SEKAR:சேகர் THEVAN:தேவன் THEVI:தேவி THAS:தாஸ் THASAN:தாசன் KARAN:கரன் RUBAN:ரூபன் RUBINI:ரூபினி RUPA:ரூபா MALAR:மலர் MATHY:மதி VATHY:வதி VATHANI:வதனி NAYAGAM:நாயகம் NAYAKI:நாயகி PILLAI:பிள்ளை RATNAM:ரத்தினம் SOTHY:சோதி JOTHY:ஜோதி LATHA:லதா LAKSHMI:லட்சுமி LUXMI:லட்சுமி NESAN:நேசன் NITHY:நிதி PALAN:பாலன் BALAN:பாலன் SUNDARAM:சுந்தரம் SUNDARI:சுந்தரி SUTHAN:சுதன் THARAN:தரன் DHARAN:தரன் THARSAN:தர்சன் THARSHAN:தர்ஷன் THARSINI:தர்சினி THARSHINI:தர்ஷினி VARATHAN:வரதன் VARAN:வரன் VARMAN:வர்மன் VASAN:வாசன் VEERAN:வீரன் MANOHARAN:மனோகரன் GOPAL:கோபால் KANTHAN:காந்தன் KANTH:காந்த் KANTHI:காந்தி ROOPAN:ரூபன் MALAI:மலை MALA:மாலா PATHY:பதி SUBRAMANIAM:சுப்பிரமணியம் MURUGAN:முருகன் THURAI:துரை MANIAM:மணியம் CHANDRAN:சந்திரன் SELVAM:செல்வம் SELVAN:செல்வன் SELVI:செல்வி KALA:கலா RANI:ராணி THAMBY:தம்பி NANTHAN:நந்தன் NANTHINI:நந்தினி PAVAN:பவன் SANKAR:சங்கர் SIVAM:சிவம் DEEPAN:தீபன் THEEPAN:தீபன் JEEVAN:ஜீவன்`;
@@ -320,12 +306,13 @@ const sh=(w,o)=>{const m=/.SH/.test(w);if(m&&!/ஷ/.test(o))return o.replace(/(.
 /* best guess first, then other likely spellings */
 function word(w){const k=key(w);if(!k)return[];const ex=F.get('='+w);if(ex)return[ex];
  const hits=[F.get(k),pieces(w),w.length>4&&B.get(k)].filter(Boolean).map(o=>sh(w,o));if(hits.length)return[...new Set(hits)];
+ for(let i=4;i<=w.length-4;i++){const x=F.get('='+w.slice(0,i)),y=F.get('='+w.slice(i));if(x&&y&&!/^[அ-ஔ]/.test(y)&&!/்$/.test(x))return[x+y]}
  const b=rules(w,false);return[...new Set([b,rules(w,true),b.replace(/ல(?!்ல)/,'ள'),b.replace(/(?!^)ன(?=[ாிீுூெேைொோௌ]|[க-ஹ])/,'ண'),b.replace(/ர(?![்ி])/,'ற'),b.replace(/(?!^)([^்])த(?!்)/,'$1த்த')])].slice(0,5)}
 return{word,ini:INI}})();
 
 /* ---------- state ---------- */
 const KEY='membership-form-v2';
-const blank=()=>({pages:2,step:0,seen:0,taMan:false,taPick:{},nameTa:'',nameEn:'',nic:'',dd:'',mm:'',yy:'',addr:'',addr2:'',gsq:'',gs:'',gsno:'',ds:'',lg:'',el:'',distS:'',distO:'',wa:'',fb:'',date:today(),
+const blank=()=>({pages:2,step:0,seen:0,nameTa:'',nameEn:'',nic:'',dd:'',mm:'',yy:'',addr:'',addr2:'',gsq:'',gs:'',gsno:'',ds:'',lg:'',el:'',distS:'',distO:'',wa:'',fb:'',date:today(),
  sex:[],mar:[],prov:[],edu:[],occ:[],int:[],decl:[],by:'',photo:'',sigMode:'draw',strokes:[],padW:0,sigPng:'',agree:false,key:'',sent:''});
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 let S=blank(),had=false,canStore=true;
@@ -359,7 +346,6 @@ function showGs(list=[]){const r=S.ds&&GS.find(x=>x.no===S.gsno&&x.en===S.gs&&x.
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const sec=(n,t)=>`${[1,4].includes(n)?'':'</div>'}<div class="part k${n}"><div class="sec"><b>பகுதி ${n}</b><h2>${t}</h2></div>`;
 const ARR='<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',PLANE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg>',DOWN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></svg>',TICKED='<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16"/><path d="M9.5 17.5l5.5 5.5 10-11"/></svg>';
-const KB='<button type="button" class="kb" data-kb aria-label="தமிழ் விசைப்பலகை">அ ஆ இ</button>';
 const star=t=>t.replace(/(\S+) \*/,'<span class="nb">$1&nbsp;<i class="st">*</i></span>');
 const err=k=>`<p class="err" id="e_${k}" role="alert" hidden></p>`;
 const cell=(k,ta,inner,x='')=>`<div class="cell" data-c="${k}"><div class="lab"><label for="f_${k}">${star(ta)}</label>${x}</div><div class="in">${inner}</div>${err(k)}</div>`;
@@ -370,9 +356,8 @@ function opts(k,ta,cls=''){const ty=SINGLE[k]?'radio':'checkbox';
  return `<div class="cell ${SINGLE[k]?'':'full'}" data-c="${k}" role="group" aria-labelledby="l_${k}"><div class="lab"><span id="l_${k}">${star(ta)}</span></div><div class="in opts ${cls}">${O[k].map((t,i)=>!offered(k,i)?'':`<label class="opt"><input type="${ty}" name="${k}" data-o="${k}" value="${i}">${TICK}<span>${t}</span></label>`).join('')}</div>${err(k)}</div>`}
 
 $('#form').innerHTML=[
-/* screen 1 */`<div class="note" id="about"><b>இது உறுப்பினர் விண்ணப்பம்.</b> அங்கீகரிக்கப்பட்ட பின்னரே நீங்கள் உறுப்பினராவீர்கள். <span class="en">This is an application. You become a member only after approval.</span></div>`+sec(1,'தனிப்பட்ட விவரங்கள்')
+/* screen 1 */`<div class="note" id="about"><b>இது உறுப்பினர் விண்ணப்பம்.</b> அங்கீகரிக்கப்பட்ட பின்னரே நீங்கள் உறுப்பினராவீர்கள். <span class="en">This is an application. You become a member only after approval.</span><br><small>இப்போது விண்ணப்பங்களின் எண்ணிக்கை எடுக்கப்படுகிறது; ஒப்புதல் பின்னர் வழங்கப்படும்.</small></div>`+sec(1,'தனிப்பட்ட விவரங்கள்')
 +cell('nameEn','பெயர் (ஆங்கிலம்) * <span class="en">Full name</span>',area('nameEn',44,'lang="en" autocapitalize="characters" autocomplete="name" spellcheck="false" placeholder="ENGLISH CAPITALS"'))
-+cell('nameTa','பெயர் (தமிழ்) *',area('nameTa',90,'lang="ta" placeholder="தானாக வரும்"')+'<div class="alts" id="alts" role="group" aria-label="வேறு எழுத்துக்கூட்டல்" hidden></div>',KB)
 +cell('nic','அடையாள அட்டை இல *',txt('nic',12,'autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="199012345678"'))
 +`<div class="cell" data-c="dob" role="group" aria-labelledby="l_dob"><div class="lab"><span id="l_dob">${star('பிறந்த திகதி *')}</span></div><div class="in dob">${[['dd','நாள்',2,'DD'],['mm','மாதம்',2,'MM'],['yy','வருடம்',4,'YYYY']].map(q=>`<input type="text" inputmode="numeric" data-k="${q[0]}" aria-label="${q[1]}" maxlength="${q[2]}" placeholder="${q[3]}" aria-describedby="e_dob">`).join('')}</div>${err('dob')}</div>`
 +opts('sex','பால் *')+opts('mar','திருமண நிலை')
@@ -417,8 +402,7 @@ function checks(){
  if(!S.dd&&!S.mm&&!S.yy)dob=MUST;else if(!age||age>new Date())dob='சரியான திகதியை எழுதவும். உதாரணம்: 05 / 11 / 1990';
  else{const l=new Date(age);l.setFullYear(l.getFullYear()+18);if(l>new Date())dob='விண்ணப்பதாரர் 18 வயது பூர்த்தியானவராக இருக்க வேண்டும்.'}
  return[
- [0,'nameEn','முழுப் பெயர் (ஆங்கிலத்தில்)',t('nameEn')],
- [0,'nameTa','முழுப் பெயர் (தமிழில்)',!S.nameTa.trim()?MUST:/[\u0B80-\u0BFF]/.test(S.nameTa)?'':'பெயரைத் தமிழில் எழுதவும். “அ ஆ இ” ஐ அழுத்தலாம்.'],
+ [0,'nameEn','முழுப் பெயர் (ஆங்கிலத்தில்)',t('nameEn')||(S.nameTa?'':'பெயரை ஆங்கில எழுத்துகளில் எழுதவும்.')],
  [0,'nic','தேசிய அடையாள அட்டை இல',!S.nic?MUST:nicInfo(S.nic)?'':'இலக்கத்தைச் சரிபார்க்கவும். 12 இலக்கங்கள், அல்லது 9 இலக்கங்களும் V அல்லது X உம் தேவை.'],
  [0,'dob','பிறந்த திகதி',dob],[0,'sex','பால்',S.sex.length?'':PICK],
  [0,'addr','முகவரி',t('addr')],[0,'distS','மாவட்டம்',district()?'':S.distS==='*'?MUST:PICK],
@@ -426,7 +410,7 @@ function checks(){
  [0,'occ','தொழில் நிலை',S.occ.length?'':PICK],
  [1,'sig','கையொப்பம்',hasSig()?'':'கையொப்பமிடவும் அல்லது கையொப்பப் படத்தைச் சேர்க்கவும்.'],
  [1,'date','திகதி',S.date?'':MUST],[1,'agree','சம்மதம்',S.agree?'':'உங்கள் சம்மதத்திற்கு ✓ இடவும்.']]}
-const PARTS=[['nameEn','nameTa','nic','dob','sex'],['addr','distS','wa'],['occ'],['sig','date','agree']];
+const PARTS=[['nameEn','nic','dob','sex'],['addr','distS','wa'],['occ'],['sig','date','agree']];
 function marks(){const bad=new Set(checks().filter(c=>c[3]).map(c=>c[1])),need=new Set(checks().map(c=>c[1]));
  const has=k=>k==='photo'?!!S.photo:need.has(k)?!bad.has(k):k==='agree'?S.agree:Array.isArray(S[k])?S[k].length>0:!!S[k].trim()&&!bad.has(k);
  $$('#form .cell').forEach(c=>c.classList.toggle('done',has(c.dataset.c)));let t=0;
@@ -437,7 +421,7 @@ function showErrs(step){const bad=checks().filter(c=>c[0]===step&&c[3]);checks()
 function recheck(k){const c=$(`[data-c="${k}"]`);if(c&&c.classList.contains('bad')){const r=checks().find(x=>x[1]===k);if(r)setErr(k,r[3])}}
 
 /* ---------- navigation ---------- */
-function go(n,quiet){closeKb();const was=S.step;S.step=n=Math.max(0,Math.min(LAST,n));S.seen=Math.max(S.seen,n);if(n&&!VIS.step){VIS.step=2;tell()}$$('.step').forEach((s,i)=>{s.hidden=i!==n;s.classList.toggle('fwd',!quiet&&n>was);s.classList.toggle('rev',!quiet&&n<was)});marks();
+function go(n,quiet){const was=S.step;S.step=n=Math.max(0,Math.min(LAST,n));S.seen=Math.max(S.seen,n);if(n&&!VIS.step){VIS.step=2;tell()}$$('.step').forEach((s,i)=>{s.hidden=i!==n;s.classList.toggle('fwd',!quiet&&n>was);s.classList.toggle('rev',!quiet&&n<was)});marks();
  $('#barT').innerHTML=`<b>${n+1} / 2</b> ${STEPS[n]}`;
  const bad=new Set(checks().filter(c=>c[3]).map(c=>c[0]));
  $$('#rail button').forEach((b,i)=>{i===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');const ok=!bad.has(i);b.classList.toggle('ok',ok&&i!==n);$('b',b).textContent=ok?'✓':i+1});
@@ -454,16 +438,14 @@ $('#form').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==
 /* ---------- inputs ---------- */
 function fill(){ $$('[data-k]').forEach(i=>{if(i.value!==S[i.dataset.k])i.value=S[i.dataset.k]});
  $$('[data-o]').forEach(i=>i.checked=S[i.dataset.o].includes(+i.value));
- $('#agree').checked=S.agree;$('#distOw').hidden=S.distS!=='*';$$('textarea').forEach(grow);showAlts();showGs();
+ $('#agree').checked=S.agree;$('#distOw').hidden=S.distS!=='*';$$('textarea').forEach(grow);showGs();
  showPhoto();sigTab()}
 function clean(i,re,up){let v=i.value,p=i.selectionStart;if(up)v=v.toUpperCase();const h=v.slice(0,p).replace(re,'').length;v=v.replace(re,'');if(v!==i.value){i.value=v;try{i.setSelectionRange(h,h)}catch(e){}}}
 let nicDone='';
-/* Tamil name follows the English one until the person edits it by hand */
+/* The Tamil name is written from the English one. It is not shown as a box: it is in the filled form and goes to the dashboard. */
 const words=()=>S.nameEn.match(/[A-Z']+\.?/g)||[];
-const bare=w=>w.replace(/[^A-Z]/g,''),isIni=(w,i,a)=>bare(w).length===1&&(w.endsWith('.')||i<a.length-1||/\s$/.test(S.nameEn));
-function autoTa(){if(S.taMan)return showAlts();S.nameTa=words().map((w,i,a)=>{const b=bare(w);return!b?'':isIni(w,i,a)?TR.ini[b]+'.':S.taPick[b]||TR.word(b)[0]||''}).filter(Boolean).join(' ').slice(0,90);const t=$('#f_nameTa');if(t.value!==S.nameTa){t.value=S.nameTa;grow(t);clearTimeout(autoTa.t);t.classList.remove('flash');autoTa.t=setTimeout(()=>t.classList.add('flash'),350)}recheck('nameTa');showAlts()}
-function showAlts(){const box=$('#alts');let h='';if(!S.taMan)words().forEach((w,i,a)=>{const b=bare(w);if(b.length<3||isIni(w,i,a))return;const l=TR.word(b),c=S.taPick[b]||l[0];l.filter(x=>x!==c).slice(0,4).forEach(x=>h+=`<button type="button" data-w="${b}" data-t="${x}">${x}</button>`)});box.innerHTML=h;box.hidden=!h}
-$('#alts').onclick=e=>{const b=e.target.closest('button');if(b){S.taPick[b.dataset.w]=b.dataset.t;autoTa();changed()}};
+const bare=w=>w.replace(/[^A-Z]/g,'');
+function autoTa(){S.nameTa=words().map(bare).filter(Boolean).map(b=>b.length===1?TR.ini[b]+'.':TR.word(b)[0]||'').filter(Boolean).join(' ').slice(0,90)}
 $('#gsL').onclick=e=>{const b=e.target.closest('button');if(b){const r=GS[b.dataset.g];placeGs(r);S.gsq=r.no+' '+r.ta;recheck('distS');fill();changed()}};
 $('#form').addEventListener('input',e=>{const i=e.target,k=i.dataset.k;
  if(i.dataset.o){const o=i.dataset.o;S[o]=$$(`[data-o="${o}"]`).filter(x=>x.checked).map(x=>+x.value);recheck(o);return changed()}
@@ -471,33 +453,18 @@ $('#form').addEventListener('input',e=>{const i=e.target,k=i.dataset.k;
  if(!k)return;
  if(k==='nameEn')clean(i,/[^A-Z .'\-]/g,1);if(k==='nic')clean(i,/[^0-9VX]/g,1);if(/^(dd|mm|yy)$/.test(k))clean(i,/\D/g);if(k==='wa')clean(i,/[^\d+ \-()]/g);
  S[k]=i.value;
- if(k==='nameEn')autoTa();if(k==='nameTa'){S.taMan=!!S.nameTa.trim();if(!S.taMan)S.taPick={};showAlts()}if(i.tagName==='TEXTAREA')grow(i);
+ if(k==='nameEn')autoTa();if(i.tagName==='TEXTAREA')grow(i);
  if(k==='nic'){const n=nicInfo(S.nic);if(n&&S.nic!==nicDone){nicDone=S.nic;const real=new Date(n.y,n.m-1,n.d).getDate()===n.d;if(real){S.dd=String(n.d).padStart(2,'0');S.mm=String(n.m).padStart(2,'0');S.yy=String(n.y)}S.sex=[n.sex];fill();recheck('dob');recheck('sex')}}
  if((k==='dd'||k==='mm')&&i.value.length===2&&i.selectionStart===2){const a=$$('.dob input');a[a.indexOf(i)+1].focus()}
  if(k==='distS'){const d=DIST.find(x=>x[0]===S.distS);S.prov=d?[d[1]]:[];if(S.ds||!d)S.gsq='';const r=exactGs(S.gsq);r?placeGs(r):typedGs(S.gsq);fill();if(S.distS==='*')$('[data-k=distO]').focus()}
  if(k==='gsq'){const r=exactGs(S.gsq);r?placeGs(r):typedGs(S.gsq);if(r&&r.moved)fill();else showGs(findGs(S.gsq).filter(x=>x!==r))}
  recheck({dd:'dob',mm:'dob',yy:'dob',distO:'distS'}[k]||k);changed()});
 $('#form').addEventListener('focusout',e=>{const k=e.target.dataset&&e.target.dataset.k;if((k==='dd'||k==='mm')&&/^[1-9]$/.test(S[k])){S[k]='0'+S[k];fill();changed()}
- if(k&&S[k]&&/^(nic|tel|wa|nameTa)$/.test(k)){const r=checks().find(x=>x[1]===k);if(r)setErr(k,r[3])}});
+ if(k&&S[k]&&/^(nic|wa)$/.test(k)){const r=checks().find(x=>x[1]===k);if(r)setErr(k,r[3])}});
 /* let a chosen single option be taken back */
 $('#form').addEventListener('click',e=>{const i=e.target;if(i.type!=='radio')return;if(i.dataset.was==='1'){i.checked=false;S[i.dataset.o]=[];i.dataset.was='';changed()}else{$$(`[name="${i.name}"]`).forEach(x=>x.dataset.was='');i.dataset.was='1'}});
 $$('[data-clear]').forEach(b=>{const h=b.innerHTML;b.onclick=()=>{if(b.dataset.arm){S=blank();sigSrc=null;photoSrc=null;photoImg=null;sigImg=null;nicDone='';sentOnce=false;pdfBlob=null;$('#done').hidden=$('#restored').hidden=true;$('#sgE').hidden=$('#phZ').hidden=true;$$('.cell.bad').forEach(c=>setErr(c.dataset.c,''));$$('[type=radio]').forEach(x=>x.dataset.was='');try{localStorage.removeItem(KEY)}catch(e){}b.innerHTML=h;delete b.dataset.arm;fill();go(0)}
  else{b.dataset.arm=1;b.innerHTML='எல்லாம் அழிக்கப்படும். உறுதியா?';setTimeout(()=>{if(b.dataset.arm){delete b.dataset.arm;b.innerHTML=h}},4000)}}});
-
-/* ---------- Tamil keypad ---------- */
-const VOW=[...'அஆஇஈஉஊஎஏஐஒஓஔ'],CON=[...'கஙசஞடணதநபமயரலவழளறனஜஷஸஹ','ஃ','ஸ்ரீ'],SGN=['்','ா','ி','ீ','ு','ூ','ெ','ே','ை','ொ','ோ','ௌ'];
-let kbFor=null,kbMode='';
-$('#kbd .in').innerHTML=`<div class="keys">${VOW.map(c=>`<button type="button" data-ch="${c}">${c}</button>`).join('')}</div><div class="keys co">${CON.map(c=>`<button type="button" data-ch="${c}">${c}</button>`).join('')}</div><div class="keys sg">${SGN.map(c=>`<button type="button" data-ch="${c}">க${c}</button>`).join('')}</div><div class="fn"><button type="button" data-ch=".">.</button><button type="button" data-ch=",">,</button><button type="button" class="sp" data-ch=" " aria-label="இடைவெளி">இடைவெளி</button><button type="button" data-del aria-label="அழி">⌫</button><button type="button" class="ok" data-ok>முடிந்தது</button></div>`;
-function closeKb(){if(!kbFor)return;kbFor.inputMode=kbMode;kbFor=null;$('#kbd').hidden=true;$('#foot').hidden=false;document.body.classList.remove('kb-open')}
-function signs(){const v=kbFor.value.slice(0,kbFor.selectionStart),m=v.match(/([க-ஹ])$/);$$('#kbd .sg button').forEach(b=>b.textContent=(m?m[1]:'க')+b.dataset.ch)}
-$('#form').addEventListener('click',e=>{const b=e.target.closest('[data-kb]');if(!b)return;const i=$('input,textarea',b.closest('.cell')),same=kbFor===i;closeKb();if(same)return;
- kbFor=i;kbMode=i.inputMode;i.inputMode='none';$('#kbd').hidden=false;$('#foot').hidden=true;document.body.classList.add('kb-open');i.blur();i.focus();i.setSelectionRange(i.value.length,i.value.length);i.closest('.cell').scrollIntoView({block:'start'});signs()});
-$('#form').addEventListener('focusin',e=>{if(kbFor&&e.target!==kbFor&&e.target.matches('input,select,textarea'))closeKb()});
-$('#kbd').addEventListener('pointerdown',e=>e.preventDefault());
-$('#kbd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!kbFor)return;if('ok'in b.dataset)return closeKb();const i=kbFor;let a=i.selectionStart,z=i.selectionEnd;
- if('del'in b.dataset){if(a===z){const m=i.value.slice(0,a).match(/[\s\S]$/u);a-=m?m[0].length:0}i.setRangeText('',a,z,'end')}
- else if(i.value.length-(z-a)+b.dataset.ch.length<=i.maxLength)i.setRangeText(b.dataset.ch,a,z,'end');
- i.dispatchEvent(new Event('input',{bubbles:true}));signs()});
 
 /* ---------- images ---------- */
 function loadFile(f,max){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c)};im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
@@ -693,7 +660,7 @@ async function share(){if(!pdfBlob)pdfBlob=makePDF();try{await navigator.share({
 /* ---------- how the page is used: counts only. Nothing that is typed, ticked or drawn goes along ---------- */
 /* the dashboard counts three steps, from when the form had three pages: signing is the last */
 const VIS={id:'',step:0,started:false,sent:false,back:false,seconds:[0,0,0],clicks:{},stuck:{}};
-const PRESS=[['#back','back'],['#phF','photo'],['#sgF','signphoto'],['#pad','sign'],['#dl','pdf'],['#rail button','steps'],['#alts button','spelling'],['[data-kb]','keyboard'],['[data-clear]','clear'],['#wv a','chrome']];
+const PRESS=[['#back','back'],['#phF','photo'],['#sgF','signphoto'],['#pad','sign'],['#dl','pdf'],['#rail button','steps'],['[data-clear]','clear'],['#wv a','chrome']];
 function tell(){if(!VIS.id)return;try{sessionStorage.setItem('visit',JSON.stringify(VIS))}catch(e){}
  fetch(API+'/visit',{method:'POST',body:JSON.stringify(VIS),credentials:'omit',keepalive:true}).catch(()=>{})}
 function watch(){if(navigator.globalPrivacyControl)return;let old=null,last=Date.now(),told=0;
@@ -717,6 +684,7 @@ if(S.sigPng)mkImg(S.sigPng,i=>{sigImg=i;pdfBlob=null;S.step===LAST&&review();pai
 if(nicInfo(S.nic))nicDone=S.nic;
 if(WV){$('#wv').hidden=false;if(WEB)$('#wv').innerHTML=`<b>Chrome இல் திறந்து நிரப்பவும்.</b> இந்தச் செயலியின் உள்ளே புகைப்படம் சேர்க்க முடியாமல் போகலாம்.<br><a class="btn go small" style="margin-top:8px;text-decoration:none" href="intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end">Chrome இல் திறக்கவும்</a>`}
 $('#app').hidden=$('#foot').hidden=false;$('#restored').hidden=!had;
+if(!S.nameTa)autoTa();
 if(!S.ds){const r=exactGs(S.gsq);if(r)placeGs(r)}
 fill();go(S.step,true);watch();
 </script>
