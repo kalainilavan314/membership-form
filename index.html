@@ -243,7 +243,7 @@ const INK='#17358f',INK_RGB='17358f',PW=595.32,PH=841.92;
 const FT='"Nirmala UI","Noto Sans Tamil","Noto Sans Tamil UI","Tamil Sangam MN",Latha,"Segoe UI",sans-serif',FL='Arial,Helvetica,"Liberation Sans",Roboto,sans-serif';
 
 /* ---------- form definition ---------- */
-const STEPS=['உங்கள் விவரங்கள்','உறுதிப்படுத்திக் கையொப்பமிடவும்'],LAST=1;
+const STEPS=['உங்கள் விவரங்கள்','கையொப்பமிட்டுச் சமர்ப்பிக்கவும்'],LAST=1;
 const O={
  sex:['ஆண்','பெண்'],mar:['மணமாகாதவர்','மணமானவர்'],prov:['வடக்கு','கிழக்கு'],
  edu:['தரம் 9 வரை','க.பொ.த (சா/த)','க.பொ.த (உ/த)','டிப்ளோமா','பட்டம்','முதுநிலை'],
@@ -251,6 +251,8 @@ const O={
  int:['கல்வி','சுகாதாரம்','விவசாயம்','கடற்றொழில்','நீர்வளம்','தொழில்நுட்பம்','சட்டம்','வணிகம்','ஊடகம்','கலை, விளையாட்டு','சமூக சேவை'],
  decl:['நான் இலங்கைப் பிரஜை; 18 வயது பூர்த்தியானவர்.','நான் வேறு எந்த அரசியல் கட்சியிலும் உறுப்பினர் அல்லன்; இணைய நேர்ந்தால் உடனடியாக எழுத்துமூலம் அறிவிப்பேன்.','அரச சேவையாளராயின், என் சேவை விதிகள் இவ் உறுப்புரிமையை அனுமதிக்கின்றன.','இப் படிவத்திலுள்ள தகவல்கள் உண்மையானவை; தவறானவையாயின் என் உறுப்புரிமை இரத்துச் செய்யப்படலாம்.']
 };
+/* on the printed form, but not offered here: farming, fishing, student, job seeker, homemaker, retired, working abroad */
+const HIDE={occ:[3,4,6,7,8,9,10]},offered=(k,i)=>!(HIDE[k]||[]).includes(i);
 const ORDER=['sex','mar','prov','edu','occ','int','decl'];
 const SINGLE={sex:1,mar:1,prov:1};
 const DIST=[['யாழ்ப்பாணம்',0],['கிளிநொச்சி',0],['முல்லைத்தீவு',0],['மன்னார்',0],['வவுனியா',0],['திருகோணமலை',1],['மட்டக்களப்பு',1],['அம்பாறை',1]];
@@ -327,7 +329,7 @@ const blank=()=>({pages:2,step:0,seen:0,taMan:false,taPick:{},nameTa:'',nameEn:'
  sex:[],mar:[],prov:[],edu:[],occ:[],int:[],decl:[],by:'',photo:'',sigMode:'draw',strokes:[],padW:0,sigPng:'',agree:false,key:'',sent:''});
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 let S=blank(),had=false,canStore=true;
-try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j){S=Object.assign(blank(),j);/* begun on the longer form */if(!j.pages)S.step=S.seen=S.step>1?LAST:0;if(!('gsq'in j)){S.gsq=S.gsno||S.gs;S.wa=S.wa||j.tel||'';S.addr2=''}had=!!(j.nameTa||j.nameEn||j.nic||j.addr)}}catch(e){canStore=false}
+try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j){S=Object.assign(blank(),j);/* begun on the longer form */S.int=[];S.decl=[];S.occ=S.occ.filter(i=>offered('occ',i));/* not asked here: those boxes stay empty in the PDF */if(!j.pages)S.step=S.seen=S.step>1?LAST:0;if(!('gsq'in j)){S.gsq=S.gsno||S.gs;S.wa=S.wa||j.tel||'';S.addr2=''}had=!!(j.nameTa||j.nameEn||j.nic||j.addr)}}catch(e){canStore=false}
 let saveT;
 function save(){clearTimeout(saveT);if(S.sent)return;saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S));canStore=true}catch(e){canStore=false}},250)}
 let sentOnce=false;
@@ -355,7 +357,7 @@ function showGs(list=[]){const r=S.ds&&GS.find(x=>x.no===S.gsno&&x.en===S.gs&&x.
 
 /* ---------- markup ---------- */
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
-const sec=(n,t)=>`${[1,5].includes(n)?'':'</div>'}<div class="part k${n}"><div class="sec"><b>பகுதி ${n}</b><h2>${t}</h2></div>`;
+const sec=(n,t)=>`${[1,4].includes(n)?'':'</div>'}<div class="part k${n}"><div class="sec"><b>பகுதி ${n}</b><h2>${t}</h2></div>`;
 const ARR='<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',PLANE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg>',DOWN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></svg>',TICKED='<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16"/><path d="M9.5 17.5l5.5 5.5 10-11"/></svg>';
 const KB='<button type="button" class="kb" data-kb aria-label="தமிழ் விசைப்பலகை">அ ஆ இ</button>';
 const star=t=>t.replace(/(\S+) \*/,'<span class="nb">$1&nbsp;<i class="st">*</i></span>');
@@ -365,7 +367,7 @@ const txt=(k,max,a='')=>`<input type="text" id="f_${k}" data-k="${k}" maxlength=
 const area=(k,max,a='')=>`<textarea id="f_${k}" data-k="${k}" maxlength="${max}" rows="1" aria-describedby="e_${k}" ${a}></textarea>`;
 const TICK='<svg viewBox="0 0 22 22" aria-hidden="true"><rect x="2" y="3" width="17" height="17"/><path d="M6 11.5l3.6 4L15.5 8"/></svg>';
 function opts(k,ta,cls=''){const ty=SINGLE[k]?'radio':'checkbox';
- return `<div class="cell ${SINGLE[k]?'':'full'}" data-c="${k}" role="group" aria-labelledby="l_${k}"><div class="lab"><span id="l_${k}">${star(ta)}</span></div><div class="in opts ${cls}">${O[k].map((t,i)=>`<label class="opt"><input type="${ty}" name="${k}" data-o="${k}" value="${i}">${TICK}<span>${t}</span></label>`).join('')}</div>${err(k)}</div>`}
+ return `<div class="cell ${SINGLE[k]?'':'full'}" data-c="${k}" role="group" aria-labelledby="l_${k}"><div class="lab"><span id="l_${k}">${star(ta)}</span></div><div class="in opts ${cls}">${O[k].map((t,i)=>!offered(k,i)?'':`<label class="opt"><input type="${ty}" name="${k}" data-o="${k}" value="${i}">${TICK}<span>${t}</span></label>`).join('')}</div>${err(k)}</div>`}
 
 $('#form').innerHTML=[
 /* screen 1 */`<div class="note" id="about"><b>இது உறுப்பினர் விண்ணப்பம்.</b> அங்கீகரிக்கப்பட்ட பின்னரே நீங்கள் உறுப்பினராவீர்கள். <span class="en">This is an application. You become a member only after approval.</span></div>`+sec(1,'தனிப்பட்ட விவரங்கள்')
@@ -381,10 +383,8 @@ $('#form').innerHTML=[
 +cell('gsq','GS - No',txt('gsq',60,'autocomplete="off" spellcheck="false" placeholder="J/124 அல்லது ஊர்ப் பெயர்"')+'<p class="got" id="gsI" role="status" hidden></p><div class="alts" id="gsL" role="group" aria-label="கிராம அலுவலர் பிரிவுகள்" hidden></div>')
 +cell('wa','WhatsApp இல * <span class="en">or mobile number</span>','<input type="tel" id="f_wa" data-k="wa" maxlength="18" autocomplete="tel" placeholder="0771234567" aria-describedby="e_wa">')
 +cell('fb','Facebook - ID',txt('fb',60,'autocapitalize="none" spellcheck="false"'))
-+sec(3,'கல்வியும் தொழிலும்')+opts('edu','கல்வித் தகைமை')+opts('occ','தொழில் நிலை *')
-+sec(4,'பங்களிப்பு விருப்பம்')+opts('int','ஆர்வமுள்ள துறைகள்')+'</div>',
-/* screen 2 */sec(5,'விண்ணப்பதாரரின் உறுதிப்படுத்தல்கள்')+opts('decl','பொருத்தமானவற்றில் ✓ இடவும் *','wide')
-+sec(6,'கையொப்பம்')+`<p>என் படிவத்தில் உள்ள <b>உறுப்பினர் உறுதிமொழி</b> அனைத்தையும் வாசித்து விளங்கி, முழு மனதுடன் ஏற்றுக் கையொப்பமிடுகிறேன்.</p>
++sec(3,'கல்வியும் தொழிலும்')+opts('edu','கல்வித் தகைமை')+opts('occ','தொழில் நிலை *')+'</div>',
+/* screen 2 */sec(4,'கையொப்பம்')+`<p>இக் கையொப்பம் உங்கள் படிவத்தில் சேர்க்கப்படும்.</p>
 <div class="cell full" data-c="sig"><div class="lab"><span>${star('கையொப்பம் *')}</span></div><div class="in">
 <div class="tabs" role="tablist"><button type="button" role="tab" id="tD" aria-controls="pD">இங்கே வரையவும்</button><button type="button" role="tab" id="tU" aria-controls="pU">படம் சேர்க்கவும்</button></div>
 <div id="pD" role="tabpanel" aria-labelledby="tD"><div class="pad"><canvas id="pad" aria-label="கையொப்பம் வரையும் பகுதி"></canvas><span id="padH">இங்கே கையொப்பமிடவும்</span></div><div class="under row"><button class="btn small" type="button" id="undo">ஒரு கோட்டை நீக்கு</button><button class="btn small" type="button" id="wipe">அழி</button></div></div>
@@ -400,8 +400,8 @@ $('#form').innerHTML=[
 <canvas class="sheet" data-p="0" role="img" aria-label="படிவம் பக்கம் 1"></canvas><canvas class="sheet" data-p="1" role="img" aria-label="படிவம் பக்கம் 2"></canvas>`
 ].map((h,i)=>`<section class="step" data-s="${i}" tabindex="-1" style="outline:0" hidden>${h}</section>`).join('');
 $('#live').insertAdjacentHTML('beforeend','<canvas class="sheet" data-p="0" role="img" aria-label="பக்கம் 1"></canvas><canvas class="sheet" data-p="1" role="img" aria-label="பக்கம் 2"></canvas>');
-$('#rail').innerHTML=STEPS.map((t,i)=>`<button type="button" data-go="${i}" class="k${[1,5][i]}"><b>${i+1}</b><span>${t}</span></button>`).join('');
-$('#prog').innerHTML=[1,2,3,4,5,6].map(n=>`<i class="k${n}"></i>`).join('');
+$('#rail').innerHTML=STEPS.map((t,i)=>`<button type="button" data-go="${i}" class="k${[1,4][i]}"><b>${i+1}</b><span>${t}</span></button>`).join('');
+$('#prog').innerHTML=[1,2,3,4].map(n=>`<i class="k${n}"></i>`).join('');
 
 /* ---------- validation ---------- */
 const MUST='இதை நிரப்பவும்.',PICK='ஒன்றைத் தெரிவு செய்யவும்.';
@@ -416,7 +416,6 @@ function checks(){
  const t=k=>S[k].trim()?'':MUST,age=dobDate();let dob='';
  if(!S.dd&&!S.mm&&!S.yy)dob=MUST;else if(!age||age>new Date())dob='சரியான திகதியை எழுதவும். உதாரணம்: 05 / 11 / 1990';
  else{const l=new Date(age);l.setFullYear(l.getFullYear()+18);if(l>new Date())dob='விண்ணப்பதாரர் 18 வயது பூர்த்தியானவராக இருக்க வேண்டும்.'}
- const gov=S.occ.includes(0),need=[0,1,3].concat(gov?[2]:[]);
  return[
  [0,'nameEn','முழுப் பெயர் (ஆங்கிலத்தில்)',t('nameEn')],
  [0,'nameTa','முழுப் பெயர் (தமிழில்)',!S.nameTa.trim()?MUST:/[\u0B80-\u0BFF]/.test(S.nameTa)?'':'பெயரைத் தமிழில் எழுதவும். “அ ஆ இ” ஐ அழுத்தலாம்.'],
@@ -425,14 +424,13 @@ function checks(){
  [0,'addr','முகவரி',t('addr')],[0,'distS','மாவட்டம்',district()?'':S.distS==='*'?MUST:PICK],
  [0,'wa','WhatsApp இல',!S.wa.trim()?MUST:phoneOK(S.wa)?'':'இலக்கத்தைச் சரிபார்க்கவும். உதாரணம்: 0771234567 அல்லது +94771234567'],
  [0,'occ','தொழில் நிலை',S.occ.length?'':PICK],
- [1,'decl','உறுதிப்படுத்தல்கள்',need.every(i=>S.decl.includes(i))?'':gov?'நான்கு உறுதிப்படுத்தல்களிலும் ✓ இடவும்.':'1, 2, 4 ஆம் உறுதிப்படுத்தல்களில் ✓ இடவும்.'],
  [1,'sig','கையொப்பம்',hasSig()?'':'கையொப்பமிடவும் அல்லது கையொப்பப் படத்தைச் சேர்க்கவும்.'],
  [1,'date','திகதி',S.date?'':MUST],[1,'agree','சம்மதம்',S.agree?'':'உங்கள் சம்மதத்திற்கு ✓ இடவும்.']]}
-const PARTS=[['nameEn','nameTa','nic','dob','sex'],['addr','distS','wa'],['occ'],['int'],['decl'],['sig','date','agree']];
+const PARTS=[['nameEn','nameTa','nic','dob','sex'],['addr','distS','wa'],['occ'],['sig','date','agree']];
 function marks(){const bad=new Set(checks().filter(c=>c[3]).map(c=>c[1])),need=new Set(checks().map(c=>c[1]));
  const has=k=>k==='photo'?!!S.photo:need.has(k)?!bad.has(k):k==='agree'?S.agree:Array.isArray(S[k])?S[k].length>0:!!S[k].trim()&&!bad.has(k);
  $$('#form .cell').forEach(c=>c.classList.toggle('done',has(c.dataset.c)));let t=0;
- $$('#prog i').forEach((e,i)=>{let p=PARTS[i].filter(has).length/PARTS[i].length;if(i===3&&S.seen>0)p=1;if(i===5&&!has('sig'))p=0;e.style.setProperty('--p',p);t+=p});$('#prog').setAttribute('aria-valuenow',Math.round(t/6*100))}
+ $$('#prog i').forEach((e,i)=>{let p=PARTS[i].filter(has).length/PARTS[i].length;if(i===3&&!has('sig'))p=0;e.style.setProperty('--p',p);t+=p});$('#prog').setAttribute('aria-valuenow',Math.round(t/4*100))}
 function setErr(k,m){const c=$(`[data-c="${k}"]`),e=$('#e_'+k);if(!c||!e)return;e.textContent=m;e.hidden=!m;c.classList.toggle('bad',!!m);$$('input,select,textarea',c).forEach(i=>m?i.setAttribute('aria-invalid','true'):i.removeAttribute('aria-invalid'))}
 function showErrs(step){const bad=checks().filter(c=>c[0]===step&&c[3]);checks().filter(c=>c[0]===step).forEach(c=>setErr(c[1],c[3]));bad.forEach(c=>VIS.stuck[c[1]]=1);
  if(bad[0]){const c=$(`[data-c="${bad[0][1]}"]`);c.scrollIntoView({block:'center'});const f=$('input,select,textarea,canvas',c);f&&f.focus&&f.focus({preventScroll:true})}return!bad.length}
@@ -468,7 +466,7 @@ function showAlts(){const box=$('#alts');let h='';if(!S.taMan)words().forEach((w
 $('#alts').onclick=e=>{const b=e.target.closest('button');if(b){S.taPick[b.dataset.w]=b.dataset.t;autoTa();changed()}};
 $('#gsL').onclick=e=>{const b=e.target.closest('button');if(b){const r=GS[b.dataset.g];placeGs(r);S.gsq=r.no+' '+r.ta;recheck('distS');fill();changed()}};
 $('#form').addEventListener('input',e=>{const i=e.target,k=i.dataset.k;
- if(i.dataset.o){const o=i.dataset.o;S[o]=$$(`[data-o="${o}"]`).filter(x=>x.checked).map(x=>+x.value);recheck(o);if(o==='occ')recheck('decl');return changed()}
+ if(i.dataset.o){const o=i.dataset.o;S[o]=$$(`[data-o="${o}"]`).filter(x=>x.checked).map(x=>+x.value);recheck(o);return changed()}
  if(i.id==='agree'){S.agree=i.checked;recheck('agree');return changed()}
  if(!k)return;
  if(k==='nameEn')clean(i,/[^A-Z .'\-]/g,1);if(k==='nic')clean(i,/[^0-9VX]/g,1);if(/^(dd|mm|yy)$/.test(k))clean(i,/\D/g);if(k==='wa')clean(i,/[^\d+ \-()]/g);
