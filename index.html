@@ -356,7 +356,7 @@ function opts(k,ta,cls=''){const ty=SINGLE[k]?'radio':'checkbox';
  return `<div class="cell ${SINGLE[k]?'':'full'}" data-c="${k}" role="group" aria-labelledby="l_${k}"><div class="lab"><span id="l_${k}">${star(ta)}</span></div><div class="in opts ${cls}">${O[k].map((t,i)=>!offered(k,i)?'':`<label class="opt"><input type="${ty}" name="${k}" data-o="${k}" value="${i}">${TICK}<span>${t}</span></label>`).join('')}</div>${err(k)}</div>`}
 
 $('#form').innerHTML=[
-/* screen 1 */`<div class="note" id="about"><b>இது உறுப்பினர் விண்ணப்பம்.</b> அங்கீகரிக்கப்பட்ட பின்னரே நீங்கள் உறுப்பினராவீர்கள். <span class="en">This is an application. You become a member only after approval.</span><br><small>இப்போது விண்ணப்பங்களின் எண்ணிக்கை எடுக்கப்படுகிறது; ஒப்புதல் பின்னர் வழங்கப்படும்.</small></div>`+sec(1,'தனிப்பட்ட விவரங்கள்')
+/* screen 1 */sec(1,'தனிப்பட்ட விவரங்கள்')
 +cell('nameEn','பெயர் (ஆங்கிலம்) * <span class="en">Full name</span>',area('nameEn',44,'lang="en" autocapitalize="characters" autocomplete="name" spellcheck="false" placeholder="ENGLISH CAPITALS"'))
 +cell('nic','அடையாள அட்டை இல *',txt('nic',12,'autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="199012345678"'))
 +`<div class="cell" data-c="dob" role="group" aria-labelledby="l_dob"><div class="lab"><span id="l_dob">${star('பிறந்த திகதி *')}</span></div><div class="in dob">${[['dd','நாள்',2,'DD'],['mm','மாதம்',2,'MM'],['yy','வருடம்',4,'YYYY']].map(q=>`<input type="text" inputmode="numeric" data-k="${q[0]}" aria-label="${q[1]}" maxlength="${q[2]}" placeholder="${q[3]}" aria-describedby="e_dob">`).join('')}</div>${err('dob')}</div>`
