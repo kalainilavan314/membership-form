@@ -368,7 +368,7 @@ function opts(k,ta,cls=''){const ty=SINGLE[k]?'radio':'checkbox';
  return `<div class="cell ${SINGLE[k]?'':'full'}" data-c="${k}" role="group" aria-labelledby="l_${k}"><div class="lab"><span id="l_${k}">${star(ta)}</span></div><div class="in opts ${cls}">${O[k].map((t,i)=>`<label class="opt"><input type="${ty}" name="${k}" data-o="${k}" value="${i}">${TICK}<span>${t}</span></label>`).join('')}</div>${err(k)}</div>`}
 
 $('#form').innerHTML=[
-/* screen 1 */sec(1,'தனிப்பட்ட விவரங்கள்')
+/* screen 1 */`<div class="note" id="about"><b>இது உறுப்பினர் விண்ணப்பம்.</b> அங்கீகரிக்கப்பட்ட பின்னரே நீங்கள் உறுப்பினராவீர்கள். <span class="en">This is an application. You become a member only after approval.</span></div>`+sec(1,'தனிப்பட்ட விவரங்கள்')
 +cell('nameEn','பெயர் (ஆங்கிலம்) * <span class="en">Full name</span>',area('nameEn',44,'lang="en" autocapitalize="characters" autocomplete="name" spellcheck="false" placeholder="ENGLISH CAPITALS"'))
 +cell('nameTa','பெயர் (தமிழ்) *',area('nameTa',90,'lang="ta" placeholder="தானாக வரும்"')+'<div class="alts" id="alts" role="group" aria-label="வேறு எழுத்துக்கூட்டல்" hidden></div>',KB)
 +cell('nic','அடையாள அட்டை இல *',txt('nic',12,'autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="199012345678"'))
