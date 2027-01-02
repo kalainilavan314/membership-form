@@ -341,7 +341,7 @@ return{word,ini:INI}})();
 /* ---------- state ---------- */
 const KEY='membership-form-v2';
 const blank=()=>({step:0,seen:0,taMan:false,taPick:{},nameTa:'',nameEn:'',nic:'',dd:'',mm:'',yy:'',addr:'',addr2:'',gs:'',gsno:'',ds:'',lg:'',el:'',distS:'',distO:'',tel:'',wa:'',waSame:false,fb:'',date:today(),
- sex:[],mar:[],prov:[],edu:[],occ:[],int:[],decl:[],photo:'',sigMode:'draw',strokes:[],padW:0,sigPng:'',agree:false,key:'',sent:''});
+ sex:[],mar:[],prov:[],edu:[],occ:[],int:[],decl:[],by:'',photo:'',sigMode:'draw',strokes:[],padW:0,sigPng:'',agree:false,key:'',sent:''});
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 let S=blank(),had=false,canStore=true;
 try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j){S=Object.assign(blank(),j);had=!!(j.nameTa||j.nameEn||j.nic||j.addr)}}catch(e){canStore=false}
@@ -396,6 +396,7 @@ $('#form').innerHTML=[
 <label class="btn go pick addph" style="margin-bottom:8px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5h4l1.6-2.5h6.8L17 7.5h4v12H3z"/><circle cx="12" cy="13" r="3.8"/></svg><span id="sgB"></span><input type="file" accept="image/*" id="sgF" aria-label="கையொப்பப் படம்"></label>
 <div id="sgE" hidden><label style="font-size:.875rem">கோட்டின் அடர்த்தி<input type="range" id="sgR" min="0" max="100" value="50"></label><p>வேறு எழுத்துகளும் வந்தால், கீழே கையொப்பத்தைச் சுற்றி ஒரு கட்டம் வரையவும்.</p><canvas id="srcC"></canvas><div class="row"><button class="btn small" type="button" id="sgT">திருப்பு</button><button class="btn small" type="button" id="sgA">முழுப் படம்</button></div></div></div></div>${err('sig')}</div>`
 +cell('date','திகதி *','<input type="date" id="f_date" data-k="date" aria-describedby="e_date">')
++cell('by','இப் படிவத்தைப் பரிந்துரைத்தவர் அல்லது பகிர்ந்தவர் <span class="en">Who suggested or shared this form</span>',area('by',80,'autocomplete="off" placeholder="அவரின் பெயர் (இருந்தால்)"')).replace('"cell"','"cell full"')
 +`<div class="cell full" data-c="agree"><div class="lab"><span>${star('சம்மதம் *')}</span></div><div class="in opts wide"><label class="opt"><input type="checkbox" id="agree" aria-describedby="e_agree">${TICK}<span>என் விவரங்கள், புகைப்படம், கையொப்பம் ஆகியவற்றை இப் படிவத்தை அனுப்பிய கட்சி பாதுகாப்பாகச் சேமித்து, உறுப்புரிமைப் பணிகளுக்கு மட்டும் பயன்படுத்தச் சம்மதிக்கிறேன். இச் சம்மதத்தை எப்போது வேண்டுமானாலும் மீளப்பெறலாம்.</span></label></div>${err('agree')}</div>`
 +`</div><div id="missW"><p>அனுப்புவதற்கு முன் இவற்றை நிரப்பவும்:</p><ul class="miss" id="miss"></ul></div>
 <div class="send" id="send"><h3 id="sendH">உங்கள் படிவம் தயார்</h3><p id="sendP"></p><button class="btn small" type="button" id="dl">PDF ஐச் சேமிக்கவும்</button><p class="file" id="fname"></p><p id="done" role="status" hidden></p></div>
@@ -619,6 +620,7 @@ function ops(){const a=[],t=(...q)=>a.push(textOp(...q)),H=T.h;
  if(S.photo&&photoImg){const h=102.5,w=h*35/45,x=(464+559.1)/2-w/2;a.push({p:0,img:photoImg,r:[x,145.9,x+w,145.9+h]})}
  if(hasSig()){const c=S.sigMode==='draw'?strokesCanvas():sigImg;if(c){const R=[137,643.5,319,677.5],k=Math.min((R[2]-R[0])/c.width,(R[3]-R[1])/c.height,S.sigMode==='draw'?.24:9),w=c.width*k,h=c.height*k,x=(R[0]+R[2]-w)/2,y=(R[1]+R[3]-h)/2;a.push({p:1,r:[x,y,x+w,y+h],k:10,draw(q){q.drawImage(c,x,y,w,h)}})}}
  if(S.date)t(1,S.date.split('-').reverse().join(' / '),[401.5,642,559,679],13,{center:1});
+ t(1,S.by,[146.5,707.5,318.5,725],10.5,{pad:3});
  return a.filter(Boolean)}
 
 /* ---------- on-screen pages use exactly the same instructions as the PDF ---------- */
@@ -664,7 +666,7 @@ const fileName=()=>'Membership_'+(S.nameEn.trim().replace(/[^A-Z0-9]+/g,'_').rep
 const mkFile=()=>new File([pdfBlob],fileName(),{type:'application/pdf'});
 const WV=/; wv\)/.test(navigator.userAgent);
 let canShare=false,revT;
-function review(){clearTimeout(revT);revT=setTimeout(review_,80)}
+function review(){clearTimeout(revT);revT=setTimeout(review_,document.activeElement===$('#f_by')?600:80)}
 function review_(){if(S.step!==LAST)return;const bad=checks().filter(c=>c[3]);if($('.step .sheet').offsetParent){const l=ops();$$('.step .sheet').forEach(c=>paint(c,l))}
  $('#missW').hidden=!bad.length;$('#send').hidden=!!bad.length;$('#miss').innerHTML=bad.map(b=>`<li><button type="button" data-fix="${b[0]}" data-key="${b[1]}">${b[2]}</button></li>`).join('');
  if(!bad.length&&!pdfBlob){pdfBlob=makePDF();$('#done').hidden=true}
@@ -678,7 +680,7 @@ function sentUI(){const n=$('#next'),s=!!S.sent;if(S.step!==LAST)return;n.hidden
 let busy=false;
 const newKey=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
 const answers=()=>({key:S.key,agree:S.agree,nameEn:S.nameEn,nameTa:S.nameTa.normalize('NFC'),nic:S.nic,dob:[S.dd,S.mm,S.yy].join('/'),addr:S.addr,addr2:S.addr2,gs:S.gs,gsno:S.gsno,ds:S.ds,lg:S.lg,el:S.el,district:district(),
- tel:S.tel,wa:S.waSame?S.tel:S.wa,fb:S.fb,date:S.date,sex:S.sex,mar:S.mar,prov:S.prov,edu:S.edu,occ:S.occ,int:S.int,decl:S.decl});
+ tel:S.tel,wa:S.waSame?S.tel:S.wa,fb:S.fb,by:S.by,date:S.date,sex:S.sex,mar:S.mar,prov:S.prov,edu:S.edu,occ:S.occ,int:S.int,decl:S.decl});
 const API=atob('aHR0cHM6Ly9tZW1iZXJzaGlwLnRtay5say9hcGkvam9pbg==');
 async function submit(){if(busy||S.sent)return;if(!pdfBlob)pdfBlob=makePDF();if(!S.key){S.key=newKey();save()}
  const mine=S.key,f=new FormData();f.append('details',JSON.stringify(answers()));f.append('file',mkFile());busy=true;sentUI();$('#done').hidden=true;let r=null,j={};
