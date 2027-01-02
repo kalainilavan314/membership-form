@@ -37,7 +37,7 @@ header.top p{margin:0;font-size:.625rem;letter-spacing:.14em;color:#c6d0e6;font-
 #rail,#live{display:none}
 .bar{padding:0 14px 8px;font-size:1rem;line-height:1.4}
 .bar b{display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:1px 11px;margin-right:3px;font-size:.875rem}
-.note{margin:0 10px 10px;padding:8px 12px;background:#fff;border-radius:12px;font-size:.875rem;line-height:1.45}
+.tally{margin:14px 14px 10px;font-size:.8125rem;line-height:1.5;color:var(--mute)}.note{margin:0 10px 10px;padding:8px 12px;background:#fff;border-radius:12px;font-size:.875rem;line-height:1.45}
 .note.warn{border:2px solid var(--bad);font-size:.9375rem;padding:9px 12px}
 .note.warn b{color:var(--bad)}.note.warn ol{margin:4px 0 0;padding-left:22px}
 
@@ -233,6 +233,7 @@ body.kb-open{padding-bottom:300px}
     <div class="note warn" id="wv" hidden><b>இங்கே நிரப்ப வேண்டாம்.</b> WhatsApp உள்ளே படம் சேர்க்கவோ படிவத்தை அனுப்பவோ முடியாது.<ol><li>இக் கோப்பைக் கைபேசியில் சேமிக்கவும்.</li><li>Files செயலியில் அதைத் தேடி, <b>Chrome</b> இல் திறக்கவும்.</li></ol></div>
     <div class="note" id="restored" hidden>முன்பு நிரப்பியவை மீட்கப்பட்டன. <button class="btn small" type="button" data-clear>புதிதாகத் தொடங்கு</button></div>
     <form id="form" novalidate autocomplete="on"></form>
+    <p class="tally">இப் பக்கம் எத்தனை முறை திறக்கப்பட்டது, சாதன வகை, நாடு, அழுத்திய பொத்தான்கள், செலவிட்ட நேரம் ஆகியவை பெயரின்றி எண்ணப்படுகின்றன. நீங்கள் நிரப்பும் விவரங்கள் “சமர்ப்பிக்கவும்” ஐ அழுத்திய பின்னரே அனுப்பப்படும்.</p>
   </main>
   <aside id="live"><p>உங்கள் படிவம்</p></aside>
 </div>
@@ -439,12 +440,12 @@ function marks(){const bad=new Set(checks().filter(c=>c[3]).map(c=>c[1])),need=n
  $$('#form .cell').forEach(c=>c.classList.toggle('done',has(c.dataset.c)));let t=0;
  $$('#prog i').forEach((e,i)=>{let p=PARTS[i].filter(has).length/PARTS[i].length;if(i===3&&S.seen>1)p=1;if(i===6&&!has('sig'))p=0;e.style.setProperty('--p',p);t+=p});$('#prog').setAttribute('aria-valuenow',Math.round(t/7*100))}
 function setErr(k,m){const c=$(`[data-c="${k}"]`),e=$('#e_'+k);if(!c||!e)return;e.textContent=m;e.hidden=!m;c.classList.toggle('bad',!!m);$$('input,select,textarea',c).forEach(i=>m?i.setAttribute('aria-invalid','true'):i.removeAttribute('aria-invalid'))}
-function showErrs(step){const bad=checks().filter(c=>c[0]===step&&c[3]);checks().filter(c=>c[0]===step).forEach(c=>setErr(c[1],c[3]));
+function showErrs(step){const bad=checks().filter(c=>c[0]===step&&c[3]);checks().filter(c=>c[0]===step).forEach(c=>setErr(c[1],c[3]));bad.forEach(c=>VIS.stuck[c[1]]=1);
  if(bad[0]){const c=$(`[data-c="${bad[0][1]}"]`);c.scrollIntoView({block:'center'});const f=$('input,select,textarea,canvas',c);f&&f.focus&&f.focus({preventScroll:true})}return!bad.length}
 function recheck(k){const c=$(`[data-c="${k}"]`);if(c&&c.classList.contains('bad')){const r=checks().find(x=>x[1]===k);if(r)setErr(k,r[3])}}
 
 /* ---------- navigation ---------- */
-function go(n,quiet){closeKb();const was=S.step;S.step=n=Math.max(0,Math.min(LAST,n));S.seen=Math.max(S.seen,n);$$('.step').forEach((s,i)=>{s.hidden=i!==n;s.classList.toggle('fwd',!quiet&&n>was);s.classList.toggle('rev',!quiet&&n<was)});marks();
+function go(n,quiet){closeKb();const was=S.step;S.step=n=Math.max(0,Math.min(LAST,n));S.seen=Math.max(S.seen,n);if(n>VIS.step){VIS.step=n;tell()}$$('.step').forEach((s,i)=>{s.hidden=i!==n;s.classList.toggle('fwd',!quiet&&n>was);s.classList.toggle('rev',!quiet&&n<was)});marks();
  $('#barT').innerHTML=`<b>${n+1} / 3</b> ${STEPS[n]}`;
  const bad=new Set(checks().filter(c=>c[3]).map(c=>c[0]));
  $$('#rail button').forEach((b,i)=>{i===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current');const ok=!bad.has(i);b.classList.toggle('ok',ok&&i!==n);$('b',b).textContent=ok?'✓':i+1});
@@ -683,8 +684,8 @@ async function submit(){if(busy||S.sent)return;if(!pdfBlob)pdfBlob=makePDF();if(
  const mine=S.key,f=new FormData();f.append('details',JSON.stringify(answers()));f.append('file',mkFile());busy=true;sentUI();$('#done').hidden=true;let r=null,j={};
  try{r=await fetch(API,{method:'POST',body:f,credentials:'omit'});j=await r.json().catch(()=>({}))}catch(e){}
  busy=false;
- if(r&&r.ok&&j.reference){if(S.key!==mine)return sentUI();S.sent=j.reference;sentOnce=true;clearTimeout(saveT);try{localStorage.removeItem(KEY)}catch(e){}sentUI();party();$('#send').scrollIntoView({block:'center'});return}
- sentUI();$('#dl').hidden=false;const s=r?r.status:0;
+ if(r&&r.ok&&j.reference){if(S.key!==mine)return sentUI();S.sent=j.reference;sentOnce=true;VIS.sent=true;tell();clearTimeout(saveT);try{localStorage.removeItem(KEY)}catch(e){}sentUI();party();$('#send').scrollIntoView({block:'center'});return}
+ sentUI();$('#dl').hidden=false;const s=r?r.status:0;VIS.stuck.send=1;tell();
  say(s===429||s===503?'இப்போது பலர் அனுப்புகிறார்கள். சில நிமிடங்களில் மீண்டும் “சமர்ப்பிக்கவும்” ஐ அழுத்தவும். நிரப்பியவை அழியாது.':s===422||s===413?'படிவத்தை ஏற்க முடியவில்லை. விவரங்களைச் சரிபார்த்து மீண்டும் முயலவும். முடியாவிட்டால், PDF ஐச் சேமித்து, இணைப்பை அனுப்பியவருக்கு அனுப்பவும்.':'அனுப்ப முடியவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் “சமர்ப்பிக்கவும்” ஐ அழுத்தவும். நிரப்பியவை அழியாது.',true)}
 function finish(){if(busy||S.sent)return;const bad=checks().find(c=>c[3]);if(!bad)return submit();if(!showErrs(LAST))return;$('#missW').scrollIntoView({block:'center'})}
 $('#miss').onclick=e=>{const b=e.target.closest('[data-fix]');if(b){if(+b.dataset.fix!==S.step)go(+b.dataset.fix);showErrs(+b.dataset.fix)}};
@@ -696,6 +697,23 @@ function say(h,bad){if(!WV&&!bad)party();const d=$('#done');d.classList.toggle('
 $('#dl').onclick=()=>canShare?share():download();
 async function share(){if(!pdfBlob)pdfBlob=makePDF();try{await navigator.share({files:[mkFile()],title:fileName()});say('PDF பிரதி தயார்.')}catch(e){if(e.name!=='AbortError')download()}}
 
+/* ---------- how the page is used: counts only. Nothing that is typed, ticked or drawn goes along ---------- */
+const VIS={id:'',step:0,started:false,sent:false,back:false,seconds:[0,0,0],clicks:{},stuck:{}};
+const PRESS=[['#back','back'],['#phF','photo'],['#sgF','signphoto'],['#pad','sign'],['#dl','pdf'],['#rail button','steps'],['#alts button','spelling'],['[data-kb]','keyboard'],['[data-clear]','clear'],['#wv a','chrome']];
+function tell(){if(!VIS.id)return;try{sessionStorage.setItem('visit',JSON.stringify(VIS))}catch(e){}
+ fetch(API+'/visit',{method:'POST',body:JSON.stringify(VIS),credentials:'omit',keepalive:true}).catch(()=>{})}
+function watch(){if(navigator.globalPrivacyControl)return;let old=null,last=Date.now(),told=0;
+ try{old=JSON.parse(sessionStorage.getItem('visit')||'null');VIS.back=!!localStorage.getItem('visited');localStorage.setItem('visited','1')}catch(e){}
+ if(old&&old.id&&!old.sent)Object.assign(VIS,old);
+ else{const q=new URLSearchParams(location.search).get('from');let ref='';try{const u=new URL(document.referrer);if(u.host!==location.host)ref=u.host}catch(e){}
+  Object.assign(VIS,{id:newKey(),zone:Intl.DateTimeFormat().resolvedOptions().timeZone,lang:navigator.language,touch:navigator.maxTouchPoints>1,from:q==='whatsapp'?q:'',ref})}
+ if(location.search)try{history.replaceState(null,'',location.pathname)}catch(e){}
+ const used=()=>{last=Date.now()};['pointerdown','pointermove','keydown','input','scroll'].forEach(n=>addEventListener(n,used,{passive:true,capture:true}));
+ ['input','change'].forEach(n=>$('#form').addEventListener(n,()=>{VIS.started=true}));
+ document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;const hit=t.closest('#next')?[0,S.step===LAST?'submit':'next']:PRESS.find(p=>t.closest(p[0]));if(hit)VIS.clicks[hit[1]]=(VIS.clicks[hit[1]]||0)+1},true);
+ setInterval(()=>{if(document.hidden||Date.now()-last>6e4)return;VIS.seconds[S.step]++;if(++told%30===0)tell()},1000);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)tell()});addEventListener('pagehide',tell);tell()}
+
 /* ---------- start ---------- */
 const WEB=location.protocol==='https:';
 if(WV&&!WEB)[['#phF','photo'],['#sgF','sig']].forEach(([i,k])=>$(i).addEventListener('click',()=>setErr(k,'WhatsApp உள்ளே படம் திறக்காது. இக் கோப்பை Chrome இல் திறந்து படம் சேர்க்கவும்.')));
@@ -705,7 +723,7 @@ if(S.sigPng)mkImg(S.sigPng,i=>{sigImg=i;pdfBlob=null;S.step===LAST&&review();pai
 if(nicInfo(S.nic))nicDone=S.nic;
 if(WV){$('#wv').hidden=false;if(WEB)$('#wv').innerHTML=`<b>Chrome இல் திறந்து நிரப்பவும்.</b> இந்தச் செயலியின் உள்ளே புகைப்படம் சேர்க்க முடியாமல் போகலாம்.<br><a class="btn go small" style="margin-top:8px;text-decoration:none" href="intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end">Chrome இல் திறக்கவும்</a>`}
 $('#app').hidden=$('#foot').hidden=false;$('#restored').hidden=!had;
-fill();go(S.step,true);
+fill();go(S.step,true);watch();
 </script>
 </body>
 </html>
